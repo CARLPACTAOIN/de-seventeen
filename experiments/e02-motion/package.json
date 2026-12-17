@@ -1,0 +1,24 @@
+{
+  "name": "e02-motion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4174 --strictPort",
+    "shoot": "node shoot.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "5.3.1",
+    "@fontsource-variable/jost": "5.3.1",
+    "gsap": "3.15.1"
+  },
+  "devDependencies": {
+    "playwright": "1.64.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.6"
+  },
+  "overrides": {
+    "rollup": "4.62.2"
+  }
+}

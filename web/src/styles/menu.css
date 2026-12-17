@@ -1,0 +1,110 @@
+@layer reset, tokens, base, layout, components;
+@layer components {
+  body { color: #2b1d17; --sticky: calc(var(--header-height,128px) + var(--bar-height,108px)); }
+  .top, .controls, thead { position: sticky; background: var(--paper); }
+  .top { top: 0; z-index: 3; background: var(--cream); }
+  main { min-height: 85vh; padding-bottom: 76px; }
+  .intro { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 44px 28px; }
+  .search { position: relative; display: flex; align-items: center; gap: 12px; width: min(42%,400px);
+    padding: 2px 18px; border: 1px solid #c6b6a1; border-radius: 38px; background: #fffcf6; }
+  .search:has(:disabled) { visibility: hidden; }
+  .search svg { flex: none; width: 21px; height: 21px; color: var(--spice); }
+  .search:focus-within { outline: 3px solid #be7335; outline-offset: 4px; }
+  .search input { width: 100%; min-width: 0; height: 45px; outline: none; }
+  input::-webkit-search-cancel-button { display: none; }
+  input::placeholder, small, .source, .note { color: var(--secondary); }
+  .search button { justify-content: center; font-size: 26px; margin-right: -14px; }
+  .controls { top: var(--header-height,128px); z-index: 2; border-bottom: 1px solid var(--line); padding-top: 4px; }
+  .tabs, .chips { justify-content: flex-start; }
+  .tabs { gap: 32px; font-weight: 700; }
+  .controls a { color: inherit; text-decoration: none; white-space: nowrap; }
+  .tabs a { opacity: .77; padding: 10px 0 13px; border-bottom: 2px solid transparent; }
+  .tabs a:is(:hover,[aria-current]) { opacity: 1; color: var(--spice); border-color: currentColor; }
+  .chips { position: relative; overflow-x: auto; scrollbar-width: none; padding: 16px 8px; margin-inline: -8px; gap: 9px; }
+  .chips a { flex: none; padding: 9px 18px; border: 1px solid var(--line); border-radius: 32px; font-size: .94rem; }
+  .chips a:hover { color: var(--spice); border-color: var(--spice); }
+  .chips [aria-current] { background: var(--ink); border-color: var(--ink); color: white; }
+  #results { padding-top: 34px; }
+  section, article { scroll-margin-top: calc(var(--sticky) + 16px); }
+  section, .categories { display: grid; gap: 48px 6%; }
+  section:not(:has(article:not([hidden]))), .categories:not(:has(article:not([hidden]))),
+  section:not(:has(:is(#rice-bowl-chicken-tocino,#rice-bowl-beef-tapa,#shawarma,#pasta):not([hidden]))) > .extras,
+  #results:not(.searching) .source, #results.filtered h2, .searching h2 { display: none; }
+  section:has(article:not([hidden])) ~ section { margin-top: 52px; }
+  article, .extras { width: min(100%,800px); margin-inline: auto; min-width: 0; }
+  h3 { font-size: clamp(2rem,2.9vw,2.7rem); line-height: 1.06; margin-bottom: 10px; }
+  h2 { color: var(--spice); font-size: 40px; text-align: center; }
+  article p { color: var(--secondary); text-wrap: pretty; }
+  table { width: 100%; border-spacing: 0; margin-top: 18px; font-variant-numeric: tabular-nums; }
+  thead { top: var(--sticky); z-index: 1; }
+  th, td { vertical-align: baseline; text-align: right; }
+  th { font-weight: 400; }
+  th:first-child { text-align: left; overflow-wrap: anywhere; }
+  thead th { padding-bottom: 10px; font-size: .88rem; color: var(--secondary); border-bottom: 1px solid #b29a85; }
+  td, th:not(:first-child) { width: 15%; padding-left: 10px; white-space: nowrap; }
+  td { font-weight: 700; }
+  td:has([data-size] + [data-size]) { white-space: normal; width: 46%; }
+  [data-size] { white-space: nowrap; }
+  .new, #empty :is(button,a) { color: var(--spice); }
+  .dash { color: var(--secondary); }
+  tbody :is(th,td) { border-bottom: 1px solid var(--line); padding-block: 13px; line-height: 1.4; }
+  small, .source, .new { font-size: .9rem; font-weight: 400; }
+  small, .source { display: block; margin-top: 4px; }
+  .new { margin-left: 8px; }
+  .extras { grid-column: 1/-1; font-size: .93rem; color: var(--secondary); font-variant-numeric: tabular-nums; }
+  article .extras { margin-block: 16px 8px; }
+  .extras ul { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  #empty { overflow-wrap: anywhere; text-align: center; }
+  #empty button { text-decoration: underline; margin-right: 16px; }
+  @media (min-width: 961px) {
+    .categories { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
+    article:nth-child(odd of article:not([hidden])):nth-last-child(1 of article:not([hidden])) { grid-column: 1/-1; }
+  }
+  @media (max-width: 960px) {
+    section, .categories { gap: 40px; }
+    article, .extras { max-width: 740px; }
+    .intro h1 { font-size: 3.45rem; }
+  }
+  @media (max-width: 740px) {
+    main { padding-bottom: 46px; }
+    .intro { display: grid; grid-template-columns: 1fr; gap: 18px; padding-block: 24px 10px; }
+    .intro h1 { font-size: 2.9rem; }
+    .search { width: 100%; }
+    .tabs { gap: 22px; }
+    .tabs a { padding: 9px 0; }
+    .chips { gap: 6px; padding-block: 11px; }
+    .chips a { padding: 7px 12px; font-size: .9rem; }
+    #results { padding-top: 25px; }
+    h3 { font-size: 2rem; }
+    td, th:not(:first-child) { padding-left: 8px; }
+    thead th { font-size: .84rem; }
+    tbody th, td { font-size: .98rem; }
+  }
+  @media (max-width: 639px) {
+    .top header { padding-block: 5px; }
+    /* Keep the first item above the fold beneath the site navigation. */
+    .intro { padding-block: 8px 4px; gap: 6px; }
+    .controls { padding-top: 0; }
+    .chips { padding-block: 7px; }
+    #results { padding-top: 12px; }
+    h3 { margin-bottom: 0; }
+    table { margin-top: 4px; }
+    thead th { padding-bottom: 4px; }
+    body { font-size: 16px; }
+  }
+  @media (max-width: 390px) {
+    .tabs { gap: min(14px,3vw); font-size: min(1rem,4.5vw); }
+    .chips a { padding: 6px 10px; }
+    thead th { font-size: .79rem; }
+  }
+  @media (scripting: none) {
+    .search { display: none; }
+  }
+  @media print {
+    .top, .intro, .controls, #empty, .source { display: none; }
+    #results section, #results .categories, #results article, #results h2, #results .extras { display: block !important; }
+    #results tr { display: table-row !important; break-inside: avoid; }
+    thead { position: static; }
+    article { margin-block: 24px; }
+  }
+}

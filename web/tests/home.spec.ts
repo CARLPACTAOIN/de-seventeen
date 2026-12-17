@@ -1,0 +1,231 @@
+import { test, expect } from '@playwright/test';
+
+import business from '../../data/business.json' with { type: 'json' };
+
+test('Get directions uses the café pin', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Get directions' })).toHaveAttribute('href', business.directionsUrl);
+});
+
+const scrollHero = async (page: import('@playwright/test').Page, p: number) => {
+  await page.evaluate(async p => {
+    const track = document.querySelector<HTMLElement>('.track')!;
+    window.scrollTo(0, (track.offsetHeight - document.querySelector<HTMLElement>('.stage')!.offsetHeight) * p);
+    await new Promise(requestAnimationFrame);
+  }, p);
+};
+
+test('hero runs: headline, rise, seal docks into the header', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('body')).toHaveClass(/ready/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Meet me at\s*Seventeen\./);
+  await scrollHero(page, .5);
+  await expect(page.locator('.hero-copy')).toHaveCSS('opacity', '0');
+  await scrollHero(page, 1.15);
+  await expect(page.locator('body')).toHaveClass(/docked/);
+  await expect(page.locator('.brand-seal')).toHaveCSS('opacity', '1');
+});
+
+test('reload mid-scroll restores the same state', async ({ page }) => {
+  await page.goto('/');
+  await scrollHero(page, 1.15);
+  await page.reload();
+  await expect(page.locator('body')).toHaveClass(/ready/);
+  await expect(page.locator('body')).toHaveClass(/docked/);
+});
+
+// Task 008 replaces the fixed 18svh overlap with the full stage below the header.
+test('series enters during docking and releases at its natural offset', async ({ page }) => {
+  for (const [width, height] of [[320,844], [360,640], [390,844], [768,844], [1366,768], [1440,900], [1920,870], [1920,1080]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await expect(page.locator('body')).toHaveClass(/ready/);
+    const natural = await page.locator('#series').evaluate(el => (el as HTMLElement).offsetTop);
+    const header = (await page.locator('.top').boundingBox())!.height;
+    for (const p of [.935, 1]) {
+      await scrollHero(page, p);
+      for (const selector of ['.series-head .eyebrow', '.series-head h2']) {
+        const box = (await page.locator(selector).boundingBox())!;
+        expect(box.y).toBeGreaterThan(header);
+        expect(box.y + box.height).toBeLessThan(height);
+      }
+      await expect(page.locator('.series-head')).toHaveCSS('opacity', '1');
+    }
+    const top = (await page.locator('#series').boundingBox())!.y;
+    expect(Math.abs(top - header)).toBeLessThanOrEqual(1);
+    expect(Math.abs(top + await page.evaluate(() => scrollY) - natural)).toBeLessThanOrEqual(1);
+    const product = page.locator('.trio li').first();
+    const y = (await product.boundingBox())!.y;
+    await page.evaluate(() => scrollBy(0, 40));
+    expect((await product.boundingBox())!.y).toBeCloseTo(y - 40, 1);
+  }
+});
+
+test('flings and reversals paint the destination on the next frame', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('body')).toHaveClass(/ready/);
+  for (const [width, height] of [[1366,768], [390,844], [844,390]]) {
+    await page.setViewportSize({ width, height });
+    // Wait for the resize refresh to measure the new slot before testing single frames.
+    await scrollHero(page, 1.1);
+    await expect.poll(() => page.evaluate(() => {
+      const seal = document.querySelector('.seal')!.getBoundingClientRect();
+      const target = document.querySelector('.brand-seal')!.getBoundingClientRect();
+      return Math.hypot(seal.x - target.x, seal.y - target.y);
+    })).toBeLessThan(1);
+    await scrollHero(page, 0);
+    const states = await page.evaluate(async () => {
+      const pin = document.querySelector<HTMLElement>('.track')!.offsetHeight - innerHeight;
+      const opacity = (s: string) => getComputedStyle(document.querySelector(s)!).opacity;
+      const results = [];
+      for (const p of [1.1, 0, 1.1, 0, 1.1, 0, .4, 1.1, .7, 0]) {
+        scrollTo(0, pin * p);
+        await new Promise(requestAnimationFrame);
+        results.push({ p, docked: document.body.classList.contains('docked'), light: document.body.classList.contains('light'),
+          copy: opacity('.hero-copy'), seal: opacity('.seal'), series: opacity('.series-head'), icon: opacity('.brand-seal'),
+          crust: opacity('.top-down') });
+      }
+      return results;
+    });
+    for (const { p, ...state } of states) {
+      expect(state, `${width} at ${p}`).toEqual({
+        docked: p > 1, light: p > 1, copy: String(+(p === 0)), seal: String(+(p === .7)),
+        series: String(+(p > 1)), icon: String(+(p !== .7)), crust: String(+(p === .4)),
+      });
+    }
+  }
+});
+
+test('menu shortcuts open each group and the full menu', async ({ page }) => {
+  for (const [group, id] of [['coffee','premium-iced-espresso'], ['other-drinks','matcha-series'], ['food','solo-snacks']]) {
+    await page.goto('/');
+    await page.locator('#menu a[href$="=' + group + '"]').click();
+    await expect(page.locator('#' + id)).toBeVisible();
+    await expect(page.locator('.tabs [aria-current]')).toHaveAttribute('data-group', group);
+  }
+  await page.goto('/');
+  await page.getByText('View full menu').click();
+  await expect(page.getByRole('table')).toHaveCount(28);
+});
+
+test('reduced motion: static cup, no pin', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('body')).toHaveClass(/static/);
+  await expect(page.locator('.stage')).toHaveCSS('position', 'relative');
+  await expect(page.locator('.frames')).toBeVisible();
+  await context.close();
+});
+
+test('without JavaScript the content is all there', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('.front img')).toBeVisible();
+  expect((await page.locator('.track').boundingBox())!.height).toBeLessThanOrEqual(800); // no empty pin
+  await expect(page.getByRole('heading', { name: 'The Egg Brûlée Series' })).toBeAttached();
+  await expect(page.locator('.trio li')).toHaveCount(3);
+  await expect(page.getByRole('heading', { name: 'See you at Seventeen.' })).toBeAttached();
+  await expect(page.locator('body')).not.toContainText('₱0');
+  await context.close();
+});
+
+test('360 px has no horizontal overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto('/');
+  for (const p of [0, .5, 1.2]) {
+    await scrollHero(page, p);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  }
+});
+
+for (const [width, height] of [[390, 844], [1366, 768]]) {
+  test(`cold hero, keyboard, restored pin and dock at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    // Hold the enhancement layer so we can measure the server-rendered cup.
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/top.*.webp', async route => { await gate; await route.continue(); });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => document.fonts.ready);
+    const cup = page.locator('.front img');
+    await cup.evaluate(img => (img as HTMLImageElement).decode());
+    const initial = await cup.boundingBox();
+    await expect(page.locator('body')).not.toHaveClass(/ready/);
+    release();
+    await expect(page.locator('body')).toHaveClass(/ready/);
+    expect(await cup.boundingBox()).toEqual(initial);
+    const visit = page.locator('header a[href="#visit"]');
+    await visit.focus();
+    await page.keyboard.press('Tab');
+    const menu = page.locator('.hero-actions .btn');
+    await expect(menu).toBeFocused();
+    await expect(menu).toHaveCSS('outline-style', 'solid');
+    await scrollHero(page, .5);
+    await page.reload();
+    await expect(page.locator('body')).toHaveClass(/ready/);
+    await expect(page.locator('.hero-copy')).toBeHidden();
+    expect(await page.evaluate(() => scrollY / (document.querySelector<HTMLElement>('.track')!.offsetHeight - innerHeight))).toBeCloseTo(.5, 2);
+    await visit.focus();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.stage a:focus')).toHaveCount(0);
+    for (const p of [.93, 1, 1.2]) {
+      await scrollHero(page, p);
+      const logo = (await page.locator('.brand-seal').boundingBox())!;
+      const seal = (await page.locator('.seal').boundingBox())!;
+      for (const key of ['x','y','width','height'] as const) expect(Math.abs(seal[key] - logo[key])).toBeLessThan(1);
+    }
+    await expect(page.locator('.seal')).toHaveCSS('opacity', '0');
+    await expect(page.locator('.brand-seal')).toHaveCSS('opacity', '1');
+    await scrollHero(page, 0);
+    await expect(menu).toBeVisible();
+    expect(await cup.boundingBox()).toEqual(initial);
+  });
+}
+
+test('late top and seal decodes do not replay the pin after a series jump', async ({ page }) => {
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  await page.route(/\/(top|seal)\.[^/]+\.webp$/, async route => {
+    await gate;
+    await route.continue();
+  });
+  // The eager header icon must finish before window.load starts the enhancement.
+  await page.route('**/seal.*.webp', route => route.continue(), { times: 1 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('.top-down', { state: 'attached' });
+  await page.getByText('Explore the series').click();
+  await expect(page.locator('.series-head')).toBeInViewport();
+  release();
+  await expect(page.locator('body')).toHaveClass(/docked/);
+  await expect(page.locator('.series-head')).toBeInViewport();
+  await expect(page.locator('.seal')).toHaveCSS('opacity', '0');
+});
+
+test('hero links, Back and deep links', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  await expect(page.locator('body')).toHaveClass(/ready/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  for (const link of await page.locator('.top a:visible, .stage a:visible').all()) {
+    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  }
+  await page.getByText('View menu', { exact: true }).click();
+  await expect(page).toHaveURL(/\/menu\/?$/);
+  await page.goBack();
+  await page.getByText('Explore the series').click();
+  await expect(page.locator('body')).toHaveClass(/docked/);
+  await expect(page.locator('.trio')).toBeInViewport();
+  await page.goBack();
+  await expect(page.locator('.hero-copy')).toBeVisible();
+  await page.getByText('Visit us', { exact: true }).click();
+  await expect(page.locator('#visit')).toBeInViewport();
+  for (const id of ['series', 'visit']) {
+    await page.goto('/menu');
+    if (id === 'visit') await page.getByText('Visit us', { exact: true }).click();
+    else await page.goto('/#series');
+    await expect(page.locator('body')).toHaveClass(/docked/);
+    await expect(page.locator('#' + id)).toBeInViewport();
+  }
+});

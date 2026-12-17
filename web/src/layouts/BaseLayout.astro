@@ -1,0 +1,49 @@
+---
+import business from '../../../data/business.json';
+import { Image, getImage } from 'astro:assets';
+import seal from '../seal.webp';
+import jost from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
+import '../styles/base.css';
+
+interface Props { page: 'Home' | 'Menu'; hero?: boolean }
+const { page, hero = false } = Astro.props;
+const favicon = await getImage({ src: seal, width: 64, height: 64, format: 'png' });
+const { name, instagram, facebook } = business;
+// Keep search engines out until every fabricated placeholder fact is replaced.
+const noindex = business.placeholderFields.length > 0;
+---
+<!doctype html>
+<html lang="en-PH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{page} · {name}</title>
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href={favicon.src} type="image/png" />
+    <link rel="preload" as="font" href={jost} type="font/woff2" crossorigin />
+  </head>
+  <body class:list={{ home: hero }}>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="top">
+    <header class="wrap">
+      <a class="brand" href="/" aria-label={`${name}, home`}><Image class="brand-seal" src={seal} width={48} height={48} densities={[1, 2]} loading="eager" alt="" /><span>De Seventeen<span class="brand-sub">Brew Haven</span></span></a>
+      <nav aria-label="Main">
+        <a href="/" aria-current={page === 'Home' ? 'page' : undefined}>Home</a>
+        <a href="/menu" aria-current={page === 'Menu' ? 'page' : undefined}>Menu</a>
+        <a href={hero ? "#visit" : "/#visit"}>Visit us</a>
+      </nav>
+    </header>
+    </div>
+    {hero && <script is:inline>
+      const topBar = document.querySelector('.top');
+      const measureHeader = () => document.body.style.setProperty('--hero-header', topBar.offsetHeight + 'px');
+      measureHeader();
+      new ResizeObserver(measureHeader).observe(topBar);
+    </script>}
+    <main id="main"><slot /></main>
+    <footer class="wrap">
+      <div>{name}</div>
+      <nav aria-label="Social"><a href={facebook}>Facebook</a><a href={instagram}>Instagram</a></nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+---
+interface Props { prices: Record<string, number>; label?: string }
+const { prices, label = 'Add-ons' } = Astro.props;
+---
+<div class="extras">
+  <strong>{label}</strong>
+  <ul>
+    {Object.entries(prices).map(([name, price]) => (
+      <li>{name} {price === 0 ? '(included)' : '₱' + price}</li>
+    ))}
+  </ul>
+</div>

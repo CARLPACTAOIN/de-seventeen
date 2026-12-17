@@ -1,0 +1,78 @@
+{
+  "_warning": "Fields listed in placeholderFields are FABRICATED for development (approved by the user on 2026-12-17). The site must show a dev banner while any placeholder remains, and deploy is blocked until the list is empty.",
+  "placeholderFields": [
+    "brandRelationship",
+    "messenger",
+    "geo",
+    "orderChannels",
+    "pinMeaning",
+    "eggBruleeOngoing"
+  ],
+  "name": "De Seventeen Brew Haven",
+  "shortName": "D17",
+  "brandRelationship": "D17 is the café brand of Dona's (Dona's Foodstuffs). The site shows 'De Seventeen Brew Haven' and the 'Dona's' tag appears only inside the logo.",
+  "established": 2023,
+  "address": {
+    "street": "USM Avenue",
+    "district": "Poblacion",
+    "city": "Kabacan",
+    "province": "North Cotabato",
+    "country": "PH"
+  },
+  "geo": {
+    "lat": 7.1095,
+    "lng": 124.8295,
+    "note": "approximate, near USM Avenue. Replace with the owner's pin"
+  },
+  "plusCode": "4R4H+WMC, USM Ave, Kabacan, Cotabato",
+  "directionsUrl": "https://www.google.com/maps/search/?api=1&query=4R4H%2BWMC%20Kabacan%2C%20Cotabato",
+  "hours": [
+    {
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "open": "10:00",
+      "close": "21:00"
+    },
+    {
+      "days": [
+        "Sun"
+      ],
+      "closed": true,
+      "note": "Inferred: the menu cover lists Monday – Saturday only"
+    }
+  ],
+  "services": [
+    "Dine-in",
+    "Delivery",
+    "Pickup"
+  ],
+  "phone": "+63 950 507 5602",
+  "facebook": "https://www.facebook.com/donasfoodstuffs",
+  "messenger": "https://m.me/donasfoodstuffs",
+  "orderChannels": [
+    "Facebook Messenger",
+    "Walk-in"
+  ],
+  "pinMeaning": "Café favorites (red pin on the printed menu)",
+  "eggBruleeOngoing": true,
+  "sources": {
+    "printedMenuCover": "references/menu/Brown Neutral Classy Heritage Floral Filipino Wedding Food and Drink Menu.PNG (received 2026-12-18): Facebook 'DE SEVENTEEN', Instagram '@DE._SEVENTEEN', phone 09505075602, 'Opens 10AM – 9PM, Monday – Saturday', USM Avenue, Poblacion, Kabacan, North Cotabato, est. 2023, 'Cafe & Resto', GCash payment QR (InstaPay).",
+    "plusCode": "Given by the user on 2026-12-18 as the café pin (Google plus code)."
+  },
+  "instagram": "https://www.instagram.com/de._seventeen/",
+  "tagline": "Cafe & Resto",
+  "payments": [
+    "GCash (InstaPay QR at the counter)"
+  ],
+  "toConfirm": [
+    "facebook: the cover names the page \"DE SEVENTEEN\"; the stored URL (donasfoodstuffs) was not checked against it",
+    "instagram URL derived from the handle @DE._SEVENTEEN",
+    "Sunday closed is inferred from \"Monday – Saturday\""
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "route": "photo",
+    "width": 390,
+    "first": 1661239,
+    "full": 1661239,
+    "gzip": 48496,
+    "stats": null,
+    "fps": 36.1
+  },
+  {
+    "route": "photo",
+    "width": 1440,
+    "first": 1661239,
+    "full": 1661239,
+    "gzip": 48496,
+    "stats": null,
+    "fps": 34.6
+  }
+]

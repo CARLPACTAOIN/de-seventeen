@@ -1,0 +1,96 @@
+[
+  {
+    "page": "torch",
+    "v": "a",
+    "width": 1440,
+    "mask": "half",
+    "fps": 60,
+    "worst": 16.8,
+    "bytes": 48182
+  },
+  {
+    "page": "torch",
+    "v": "a",
+    "width": 390,
+    "mask": "half",
+    "fps": 60,
+    "worst": 16.8,
+    "bytes": 48182
+  },
+  {
+    "page": "torch",
+    "v": "a",
+    "width": 390,
+    "mask": "full",
+    "fps": 60,
+    "worst": 16.8,
+    "bytes": 48182
+  },
+  {
+    "page": "torch",
+    "v": "b",
+    "width": 1440,
+    "mask": "half",
+    "fps": 60,
+    "worst": 16.8,
+    "bytes": 48182
+  },
+  {
+    "page": "torch",
+    "v": "b",
+    "width": 390,
+    "mask": "half",
+    "fps": 60,
+    "worst": 16.8,
+    "bytes": 48182
+  },
+  {
+    "page": "torch",
+    "v": "b",
+    "width": 390,
+    "mask": "full",
+    "fps": 60,
+    "worst": 16.8,
+    "bytes": 48182
+  },
+  {
+    "page": "type",
+    "v": "a",
+    "width": 1440,
+    "fps": 51.4,
+    "worst": 33.4,
+    "bytes": 47793
+  },
+  {
+    "page": "type",
+    "v": "b",
+    "width": 1440,
+    "fps": 55.2,
+    "worst": 33.4,
+    "bytes": 47793
+  },
+  {
+    "page": "hinge",
+    "v": "a",
+    "width": 1440,
+    "fps": 60,
+    "worst": 16.8,
+    "bytes": 48043
+  },
+  {
+    "page": "hinge",
+    "v": "b",
+    "width": 1440,
+    "fps": 58.9,
+    "worst": 33.4,
+    "bytes": 48043
+  },
+  {
+    "page": "hinge",
+    "v": "c",
+    "width": 1440,
+    "fps": 56.8,
+    "worst": 33.4,
+    "bytes": 48043
+  }
+]

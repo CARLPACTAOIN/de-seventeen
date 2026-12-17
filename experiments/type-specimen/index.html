@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D17 type specimen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Serif:ital@0;1&family=Jost:wght@300..600&display=swap" rel="stylesheet">
+<style>
+:root{--espresso:#603527;--caramel:#C68A50;--sienna:#8C4824;--oat:#EFE2D2;--cream:#FAF6F0;--black:#171411;--ivory:#F3EBDF}
+*{box-sizing:border-box;margin:0}
+body{font-family:Jost,sans-serif;background:var(--cream);color:var(--black)}
+section{display:grid;grid-template-columns:1.2fr 1fr;min-height:100vh}
+.dark{background:var(--black);color:var(--ivory);padding:6vw 5vw;display:flex;flex-direction:column;justify-content:space-between}
+.light{background:var(--cream);padding:6vw 5vw;display:flex;flex-direction:column;gap:2.2rem;border-left:1px solid #e3d5c3}
+.tag{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--caramel)}
+h1{font-weight:400;font-size:clamp(3.2rem,8vw,8.5rem);line-height:.92;letter-spacing:-.02em}
+h1 em{color:var(--caramel)}
+.meta{display:flex;gap:3rem;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;opacity:.8}
+h2{font-weight:400;font-size:clamp(2rem,3.4vw,3.2rem);color:var(--espresso);line-height:1}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:1.2rem;align-items:baseline;padding:.7rem 0;border-bottom:1px solid #e3d5c3;font-variant-numeric:tabular-nums}
+.row b{font-weight:500}.row span{font-size:.95rem;color:var(--sienna)}
+.cat{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--sienna)}
+p{max-width:34ch;line-height:1.55;font-weight:300}
+.A .d{font-family:'Bodoni Moda',serif}.B .d{font-family:Fraunces,serif;font-variation-settings:'SOFT' 50}.C .d{font-family:'Instrument Serif',serif}
+.label{position:absolute;right:1rem;margin-top:1rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.5}
+@media (max-width:800px){section{grid-template-columns:1fr}.light{border-left:0}}
+</style>
+</head>
+<body>
+<script>
+const P=[['A','Bodoni Moda + Jost'],['B','Fraunces + Jost'],['C','Instrument Serif + Jost']];
+document.body.innerHTML=P.map(([k,n])=>`<section class="${k}">
+<div class="dark"><div class="tag">${k} · ${n}</div>
+<h1 class="d">Meet me at <em>Seventeen.</em></h1>
+<div class="meta"><span>De Seventeen</span><span>Kabacan</span><span>View menu →</span></div></div>
+<div class="light"><div class="cat">Vietnamese Egg Brûlée Series</div><h2 class="d">Matcha <em>Egg Brûlée</em></h2>
+<p>Iced matcha, milk, a thick egg-cream layer and a torched sugar crust.</p>
+<div><div class="row"><b>Spanish Latte</b><span>M ₱90</span><span>L ₱100</span></div>
+<div class="row"><b>Caramel Macchiato</b><span>M ₱105</span><span>L ₱115</span></div>
+<div class="row"><b>Cocoa Egg Brûlée</b><span></span><span>₱145</span></div></div></div></section>`).join('');
+</script>
+</body>
+</html>

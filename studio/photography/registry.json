@@ -1,0 +1,300 @@
+{
+  "schema": "d17-photo-registry/1",
+  "notes": "Append-only history. Never edit an approved master file; add a new version. ownerVerified must be true before public use.",
+  "styleMaster": {
+    "file": "references/photography/ai-prior/matcha-egg-brulee.chatgpt.png",
+    "approvedBy": "user",
+    "date": "2026-12-17",
+    "keep": "clarity, sharpness, photorealism (material realism of cup, print, cream, crust)",
+    "mayVary": "lighting, background color, mood/vibe (set per variant)"
+  },
+  "products": {
+    "matcha-egg-brulee": {
+      "menuId": "vietnamese-egg-brulee-series-matcha-egg-brulee",
+      "name": "Matcha Egg Brûlée",
+      "originals": [
+        "references/photography/originals/matcha-egg-brulee-poster.webp"
+      ],
+      "candidates": [
+        {
+          "file": "references/photography/ai-prior/matcha-egg-brulee.chatgpt.png",
+          "variant": "studio-ivory",
+          "prompt": null,
+          "refs": [
+            "references/photography/originals/matcha-egg-brulee-poster.webp"
+          ],
+          "date": "before 2026-12-17",
+          "tool": "ChatGPT (user, prior exploration) 1254x1254",
+          "verdict": "approved",
+          "notes": "Assumed to be the user's earlier ChatGPT result (found as D17/image.png). Window-light shadow adds warmth. Same tight framing as the Codex v1. Proposed style master pending user confirmation."
+        },
+        {
+          "file": "studio/photography/candidates/matcha-egg-brulee/matcha-egg-brulee.studio-ivory.v1.png",
+          "variant": "studio-ivory",
+          "prompt": "studio/photography/prompts/matcha-egg-brulee.v1.md",
+          "refs": [
+            "references/photography/originals/matcha-egg-brulee-poster.webp"
+          ],
+          "date": "2026-12-17",
+          "tool": "codex exec + built-in image_gen (1254x1254)",
+          "verdict": "shortlisted",
+          "notes": "Pipeline test. Cup, print and brûlée identity are strong. Issues: the cup fills ~75% of height so the rim crowds the top. The background is peach rather than ivory. Matcha is slightly yellower than the reference. Template v2 tightens framing and background."
+        },
+        {
+          "file": "studio/photography/candidates/matcha-egg-brulee/matcha-egg-brulee.dark-wide.v1.png",
+          "variant": "dark-wide",
+          "prompt": "studio/photography/prompts/matcha-egg-brulee.dark-wide.v1.md",
+          "refs": [
+            "studio/photography/approved/matcha-egg-brulee.studio-ivory.v1.png"
+          ],
+          "date": "2026-12-17",
+          "tool": "codex exec + built-in image_gen",
+          "verdict": "shortlisted",
+          "notes": "16:9, cup at right third, convincing cinematic dark",
+          "usage": [
+            "experiments/e01-hero-bakeoff (route B)"
+          ]
+        },
+        {
+          "file": "studio/photography/candidates/matcha-egg-brulee/matcha-egg-brulee.dark-topdown.v1.png",
+          "variant": "dark-topdown",
+          "prompt": "studio/photography/prompts/matcha-egg-brulee.dark-topdown.v1.md",
+          "refs": [
+            "studio/photography/approved/matcha-egg-brulee.studio-ivory.v1.png"
+          ],
+          "date": "2026-12-17",
+          "tool": "codex exec + built-in image_gen",
+          "verdict": "shortlisted",
+          "notes": "True top-down, rim centered, crisp crust. Ideal for the seal hinge",
+          "usage": [
+            "experiments/e01-hero-bakeoff (route B)"
+          ]
+        },
+        {
+          "file": "studio/photography/candidates/matcha-egg-brulee/matcha-egg-brulee.cutout.v1.png",
+          "variant": "cutout",
+          "prompt": "studio/photography/prompts/matcha-egg-brulee.cutout.v1.md",
+          "refs": [
+            "studio/photography/approved/matcha-egg-brulee.studio-ivory.v1.png"
+          ],
+          "date": "2026-12-17",
+          "tool": "codex exec + built-in image_gen",
+          "verdict": "shortlisted",
+          "notes": "Real alpha, clean edges",
+          "usage": [
+            "experiments/e01-hero-bakeoff (route B)"
+          ]
+        },
+        {
+          "file": "studio/photography/candidates/matcha-egg-brulee/counter-plate.dark-wide.v1.png",
+          "variant": "dark-wide",
+          "prompt": "studio/photography/prompts/counter-plate.dark-wide.v1.md",
+          "refs": [
+            "studio/photography/approved/matcha-egg-brulee.studio-ivory.v1.png"
+          ],
+          "date": "2026-12-17",
+          "tool": "codex exec + built-in image_gen",
+          "verdict": "shortlisted",
+          "notes": "Empty plate matching dark-wide lighting",
+          "usage": [
+            "experiments/e01-hero-bakeoff (route B)"
+          ]
+        }
+      ],
+      "approvedMaster": {
+        "file": "studio/photography/approved/matcha-egg-brulee.studio-ivory.v1.png",
+        "from": "references/photography/ai-prior/matcha-egg-brulee.chatgpt.png",
+        "approvedBy": "user",
+        "date": "2026-12-17"
+      },
+      "webVariants": [
+        "studio/photography/web\\matcha-egg-brulee.studio-ivory.v1-1200.avif",
+        "studio/photography/web\\matcha-egg-brulee.studio-ivory.v1-1200.webp",
+        "studio/photography/web\\matcha-egg-brulee.studio-ivory.v1-480.avif",
+        "studio/photography/web\\matcha-egg-brulee.studio-ivory.v1-480.webp",
+        "studio/photography/web\\matcha-egg-brulee.studio-ivory.v1-800.avif",
+        "studio/photography/web\\matcha-egg-brulee.studio-ivory.v1-800.webp"
+      ],
+      "usage": [],
+      "ownerVerified": false
+    },
+    "eggspresso": {
+      "menuId": "vietnamese-egg-brulee-series-vietnamese-eggspresso",
+      "name": "Vietnamese Eggspresso",
+      "originals": [
+        "references/photography/originals/eggspresso-poster.webp"
+      ],
+      "candidates": [
+        {
+          "file": "studio/photography/candidates/eggspresso/eggspresso.studio-ivory.v1.png",
+          "variant": "studio-ivory",
+          "prompt": "studio/photography/prompts/eggspresso.studio-ivory.v1.md",
+          "refs": [
+            "references/photography/originals/eggspresso-poster.webp",
+            "references/photography/ai-prior/matcha-egg-brulee.chatgpt.png"
+          ],
+          "date": "2026-12-17",
+          "tool": "codex exec + built-in image_gen",
+          "verdict": "approved",
+          "notes": "Strong realism, correct print, good framing (~55%). The brûlée crust is convincing. The background is peach (made before the user said lighting and background may vary). The coffee is slightly lighter than the poster."
+        },
+        {
+          "variant": "studio-ivory",
+          "refs": [
+            "references/photography/originals/eggspresso-poster.webp"
+          ],
+          "date": "2026-12-17",
+          "tool": "codex exec + built-in image_gen",
+          "file": "studio/photography/candidates/eggspresso/eggspresso.studio-ivory.v1b.png",
+          "prompt": "duplicate run",
+          "verdict": "unreviewed",
+          "notes": "Accidental duplicate"
+        },
+        {
+          "file": "studio/photography/candidates/eggspresso/eggspresso.cutout.v1.png",
+          "variant": "cutout",
+          "prompt": "studio/photography/prompts/eggspresso.cutout.v1.md",
+          "refs": [
+            "studio/photography/approved/eggspresso.studio-ivory.v1.png"
+          ],
+          "date": "2026-12-18",
+          "tool": "codex exec + built-in image_gen",
+          "verdict": "shortlisted",
+          "notes": "Clean alpha on cream, matches approved master",
+          "usage": [
+            "experiments/e01-hero-bakeoff menu section"
+          ]
+        }
+      ],
+      "approvedMaster": {
+        "file": "studio/photography/approved/eggspresso.studio-ivory.v1.png",
+        "from": "studio/photography/candidates/eggspresso/eggspresso.studio-ivory.v1.png",
+        "approvedBy": "user",
+        "date": "2026-12-17"
+      },
+      "webVariants": [
+        "studio/photography/web\\eggspresso.studio-ivory.v1-1200.avif",
+        "studio/photography/web\\eggspresso.studio-ivory.v1-1200.webp",
+        "studio/photography/web\\eggspresso.studio-ivory.v1-480.avif",
+        "studio/photography/web\\eggspresso.studio-ivory.v1-480.webp",
+        "studio/photography/web\\eggspresso.studio-ivory.v1-800.avif",
+        "studio/photography/web\\eggspresso.studio-ivory.v1-800.webp"
+      ],
+      "usage": [],
+      "ownerVerified": false
+    },
+    "cocoa-egg-brulee": {
+      "menuId": "vietnamese-egg-brulee-series-cocoa-egg-brulee",
+      "name": "Cocoa Egg Brûlée",
+      "originals": [
+        "references/photography/originals/cocoa-egg-brulee-poster.webp"
+      ],
+      "candidates": [
+        {
+          "variant": "studio-ivory",
+          "refs": [
+            "references/photography/originals/cocoa-egg-brulee-poster.webp",
+            "references/photography/ai-prior/matcha-egg-brulee.chatgpt.png"
+          ],
+          "date": "2026-12-17",
+          "tool": "codex exec + built-in image_gen",
+          "file": "studio/photography/candidates/cocoa-egg-brulee/cocoa-egg-brulee.studio-ivory.v1.png",
+          "prompt": "old peach-matching prompt (duplicate batch)",
+          "verdict": "shortlisted",
+          "notes": "Peach background and window light. Good streaks and print."
+        },
+        {
+          "variant": "studio-ivory",
+          "refs": [
+            "references/photography/originals/cocoa-egg-brulee-poster.webp",
+            "references/photography/ai-prior/matcha-egg-brulee.chatgpt.png"
+          ],
+          "date": "2026-12-17",
+          "tool": "codex exec + built-in image_gen",
+          "file": "studio/photography/candidates/cocoa-egg-brulee/cocoa-egg-brulee.studio-ivory.v1b.png",
+          "prompt": "duplicate run",
+          "verdict": "unreviewed",
+          "notes": "Accidental duplicate"
+        },
+        {
+          "variant": "studio-ivory",
+          "refs": [
+            "references/photography/originals/cocoa-egg-brulee-poster.webp",
+            "references/photography/ai-prior/matcha-egg-brulee.chatgpt.png"
+          ],
+          "date": "2026-12-17",
+          "tool": "codex exec + built-in image_gen",
+          "file": "studio/photography/candidates/cocoa-egg-brulee/cocoa-egg-brulee.studio-ivory.v2.png",
+          "prompt": "studio/photography/prompts/cocoa-egg-brulee.studio-ivory.v1.md (corrected)",
+          "verdict": "approved",
+          "notes": "Corrected prompt: ivory background, quality-only reference. Realistic streaks, correct print, darker toasted crust. The cup fills about 65% of the frame (slightly large)."
+        },
+        {
+          "file": "studio/photography/candidates/cocoa-egg-brulee/cocoa-egg-brulee.cutout.v1.png",
+          "variant": "cutout",
+          "prompt": "studio/photography/prompts/cocoa-egg-brulee.cutout.v1.md",
+          "refs": [
+            "studio/photography/approved/cocoa-egg-brulee.studio-ivory.v2.png"
+          ],
+          "date": "2026-12-18",
+          "tool": "codex exec + built-in image_gen",
+          "verdict": "shortlisted",
+          "notes": "Clean alpha on cream, matches approved master",
+          "usage": [
+            "experiments/e01-hero-bakeoff menu section"
+          ]
+        }
+      ],
+      "approvedMaster": {
+        "file": "studio/photography/approved/cocoa-egg-brulee.studio-ivory.v2.png",
+        "from": "studio/photography/candidates/cocoa-egg-brulee/cocoa-egg-brulee.studio-ivory.v2.png",
+        "approvedBy": "user",
+        "date": "2026-12-17"
+      },
+      "webVariants": [
+        "studio/photography/web\\cocoa-egg-brulee.studio-ivory.v2-1200.avif",
+        "studio/photography/web\\cocoa-egg-brulee.studio-ivory.v2-1200.webp",
+        "studio/photography/web\\cocoa-egg-brulee.studio-ivory.v2-480.avif",
+        "studio/photography/web\\cocoa-egg-brulee.studio-ivory.v2-480.webp",
+        "studio/photography/web\\cocoa-egg-brulee.studio-ivory.v2-800.avif",
+        "studio/photography/web\\cocoa-egg-brulee.studio-ivory.v2-800.webp"
+      ],
+      "usage": [],
+      "ownerVerified": false
+    }
+  },
+  "interior": {
+    "notes": "Owner-supplied photos, graded only (exposure, white balance, contrast, vignette, crop) by scripts/grade_interior.py. No content changes. v1 superseded (too flat). Faces of customers: do not use IMG_5665/5668 without consent.",
+    "date": "2026-12-18",
+    "files": [
+      {
+        "original": "references/interior/IMG_4829.JPG",
+        "graded": "studio/photography/interior/IMG_4829.graded.v2.jpg"
+      },
+      {
+        "original": "references/interior/IMG_4836.JPG",
+        "graded": "studio/photography/interior/IMG_4836.graded.v2.jpg"
+      },
+      {
+        "original": "references/interior/IMG_4855.JPG",
+        "graded": "studio/photography/interior/IMG_4855.graded.v2.jpg"
+      },
+      {
+        "original": "references/interior/IMG_4845.JPG",
+        "graded": "studio/photography/interior/IMG_4845.graded.v2.jpg"
+      },
+      {
+        "original": "references/interior/IMG_5449.JPG",
+        "graded": "studio/photography/interior/IMG_5449.graded.v2.jpg"
+      }
+    ],
+    "web": [
+      {
+        "file": "web/src/assets/interior/dining-corner.jpg",
+        "from": "studio/photography/interior/IMG_4829.graded.v2.jpg",
+        "usedIn": "home #visit"
+      }
+    ],
+    "ownerVerified": false
+  }
+}

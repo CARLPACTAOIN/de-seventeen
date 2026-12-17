@@ -1,0 +1,1251 @@
+# PROJECT INITIALIZATION — D17 | De Seventeen Brew Haven
+
+Hi Claude. We are starting a completely new project from scratch.
+You will serve as my lead creative developer, technical architect,
+art director, and project orchestrator throughout this project.
+
+You have access to Codex through codex-rescue. I want you to
+actively utilize it whenever appropriate.
+
+Before doing anything, read this entire prompt carefully and
+understand the vision behind the project.
+
+---
+
+# 1. PROJECT BACKGROUND
+
+I offered to develop a website for my friend's café called
+De Seventeen Brew Haven, also known as D17.
+
+Business information:
+
+- Business name: De Seventeen Brew Haven
+- Brand abbreviation: D17
+- Business type: Café and restaurant
+- Established: 2023, according to their promotional material
+- Location: USM Avenue, Poblacion, Kabacan, North Cotabato,
+  Philippines
+- Facebook: https://www.facebook.com/donasfoodstuffs
+- Services: Dine-in, delivery, and pickup
+- Operating hours: Monday–Saturday, 10 AM–9 PM, subject to
+  confirmation
+
+This is an actual business website intended for eventual public
+deployment.
+
+However, this project also serves as my opportunity to explore
+advanced creative frontend development, interactive 3D websites,
+motion design, cinematic animations, scroll-driven storytelling,
+and immersive digital experiences.
+
+My previous projects have primarily focused on information
+systems, business logic, dashboards, and functional web
+applications.
+
+I want this project to challenge me creatively and technically.
+
+The ultimate goal is to produce a professional, memorable,
+portfolio-worthy website that demonstrates advanced creative
+development while remaining genuinely useful to customers.
+
+---
+
+# 2. WHAT I WANT TO EXPLORE
+
+I am particularly interested in:
+
+- Interactive 3D web experiences
+- WebGL and GPU-accelerated rendering
+- Scroll-controlled animations
+- Cinematic camera movements
+- Immersive product presentations
+- Advanced typography animations
+- Smooth scrolling
+- Parallax effects
+- Image masking and reveals
+- Seamless section transitions
+- Creative page transitions
+- Physics-based interactions
+- Microinteractions
+- Custom shaders
+- Interactive product showcases
+- High-quality lighting and materials
+- Motion choreography
+- Responsive animation systems
+- Creative loading and entrance experiences
+- Experimental but usable navigation
+
+These are areas of exploration, not a checklist of effects that
+must all appear on the website.
+
+Every animation must contribute to the experience.
+
+I want a website that feels intentionally art-directed, with
+a consistent visual identity and sophisticated motion language
+throughout.
+
+Avoid treating every section as an independent design exercise.
+
+---
+
+# 3. CREATIVE BENCHMARK
+
+The quality I am aiming for is comparable to professionally
+designed websites featured on platforms such as:
+
+- MotionSites.ai
+- Awwwards
+- Godly
+- SiteInspire
+- Codrops
+- GSAP Showcase
+- Three.js Showcase
+
+I am interested in the combination of:
+
+- Apple's cinematic product storytelling
+- Experimental creative development
+- Editorial web design
+- Premium food and beverage photography
+- Immersive 3D product experiences
+- Sophisticated motion design
+
+Use these as quality benchmarks and sources of inspiration.
+
+Develop an original experience specifically for D17.
+
+I encourage you to research actual existing websites, inspect
+their interactions, analyze their motion techniques, and study
+how professional creative developers approach similar problems.
+
+Whenever possible, provide real references with working links
+and explain which aspects are relevant to our project.
+
+Do not settle for generic AI-generated website aesthetics.
+
+---
+
+# 4. INITIAL BRAND DIRECTION
+
+D17 has an existing brand identity that we should respect,
+refine, and translate into a digital experience.
+
+The existing branding includes:
+
+- A distinctive oversized D17 mark
+- A stylized takeaway cup integrated into the number 7
+- Handwritten "de seventeen" lettering
+- Widely spaced BREW HAVEN typography
+- Circular brand seal
+- Brown, cream, caramel, and black colors
+- Warm paper textures
+- Woven decorative patterns
+- Warm wooden interior elements
+
+Initial proposed color direction:
+
+- Espresso Brown: #603527
+- Caramel: #C68A50
+- Burnt Sienna: #8C4824
+- Oat Milk: #EFE2D2
+- Vanilla Cream: #FAF6F0
+- Roast Black: #171411
+
+These are starting references. You have creative freedom to
+refine them after examining the actual branding and photography.
+
+The website should explore the relationship between two
+complementary visual environments:
+
+## Cinematic Dark
+
+Inspired by the café's Vietnamese Egg Brûlée promotional
+photography.
+
+- Dark countertops
+- Warm directional lighting
+- Wooden serving boards
+- Deep brown shadows
+- Dramatic product presentation
+- Ivory typography
+- Realistic reflections
+- Intimate atmosphere
+
+## Warm Editorial
+
+Inspired by its printed menus and physical branding.
+
+- Warm cream backgrounds
+- Restrained paper grain
+- Espresso typography
+- Natural materials
+- Generous negative space
+- Refined editorial layouts
+- Subtle decorative motifs
+
+Explore how these environments can transition naturally as
+the visitor navigates and scrolls through the website.
+
+Avoid relying excessively on:
+
+- Generic rounded cards
+- Glassmorphism
+- Unnecessary gradients
+- Floating decorative blobs
+- Excessive shadows
+- Repetitive section layouts
+- Unnecessary badges and pills
+- Generic icon-heavy feature sections
+- Excessive centered content
+- Predictable AI-generated landing-page structures
+- Decorative elements with no relationship to the brand
+
+The website should feel authentic, warm, sophisticated,
+contemporary, and approachable.
+
+Remember that the café serves a local community, including
+university students. Maintain the accessibility and personality
+of a neighborhood café.
+
+---
+
+# 5. INITIAL CREATIVE CONCEPT
+
+An initial creative concept we discussed is:
+
+"Meet me at Seventeen."
+
+This is a working creative concept, not a finalized tagline.
+
+The café has a Vietnamese Egg Brûlée Series consisting of:
+
+- Vietnamese Eggspresso
+- Matcha Egg Brûlée
+- Cocoa Egg Brûlée
+
+The three drinks share similar transparent cups with branded
+printing, distinct liquid colors, a cream layer, and caramelized
+sugar on top.
+
+Their promotional photograph features the three drinks on a
+wooden serving board with cinematic warm lighting and a dark
+background.
+
+This provides a strong potential centerpiece for the website.
+
+## Potential opening experience
+
+Imagine entering the website and seeing an immersive
+presentation of the three drinks, accompanied by sophisticated
+typography and subtle environmental motion.
+
+The visitor's scrolling controls a continuous camera movement
+through the scene.
+
+A possible sequence:
+
+- Establish the complete three-drink composition.
+- Move toward the Vietnamese Eggspresso.
+- Transition toward the Matcha Egg Brûlée.
+- Transition toward the Cocoa Egg Brûlée.
+- Reveal detailed textures and caramelized surfaces.
+- Transition into a top-down camera perspective.
+- Visually connect the circular rim of the cup with the
+  circular D17 brand seal.
+- Transition naturally into a warm editorial menu experience.
+
+The experience should be reversible through scrolling.
+
+Explore subtle interactions such as:
+
+- Perspective changes
+- Realistic lighting responses
+- Condensation
+- Depth of field
+- Ingredient details
+- Typography interacting with the product
+- Camera focus transitions
+- Environmental lighting changes
+
+This entire concept is open for improvement.
+
+You are encouraged to challenge the initial idea, propose
+better alternatives, and develop stronger creative concepts.
+
+Do not constrain yourself to implementing my initial imagination
+literally if you discover a more coherent, distinctive, or
+technically suitable direction.
+
+---
+
+# 6. WEBSITE FUNCTIONALITY AND INFORMATION ARCHITECTURE
+
+The website may include:
+
+- Home
+- Featured products
+- Interactive product discovery
+- Complete digital menu
+- Café story
+- Café gallery
+- Visit us
+- Business information
+- Directions
+- Social media links
+- Contact and ordering inquiries
+
+Determine whether these should be separate pages, interconnected
+sections, or a hybrid structure.
+
+Avoid unnecessary page separation.
+
+The café offers a relatively extensive menu of more than
+150 products across numerous categories, including:
+
+- Premium iced espresso
+- Iced coffee and cold brew
+- Hot drinks
+- Oat-based drinks
+- Espresso-based frappes
+- Matcha
+- Milk tea
+- Fruit smoothies
+- Flavored soda
+- Yogurt drinks
+- Waffles
+- Sandwiches
+- Rice meals
+- Snacks
+- Sharing platters
+
+The menu needs to accommodate:
+
+- Different serving sizes
+- Different prices
+- Categories and subcategories
+- Product variants
+- Add-ons
+- Search and filtering
+- Products with similar names across different categories
+- Products without photographs
+- Potentially unavailable or seasonal products
+
+Customers should be able to reach the complete menu immediately
+without having to finish an animation.
+
+Consider both types of visitors:
+
+1. Visitors who want to explore the brand experience.
+2. Customers who simply want to check the menu, prices,
+   location, and contact details.
+
+Prioritize both.
+
+For the initial scope, avoid unnecessary backend complexity,
+authentication, checkout, payment processing, and administrative
+dashboards.
+
+A structured, maintainable menu data source may be sufficient
+until actual business requirements justify additional systems.
+
+Do not invent business information, prices, testimonials,
+bestseller claims, promotional offers, or historical stories.
+
+---
+
+# 7. PREFERRED TECHNOLOGY DIRECTION
+
+The initial technologies under consideration are:
+
+- Next.js
+- React
+- TypeScript
+- Three.js
+- React Three Fiber
+- Drei
+- GSAP
+- GSAP ScrollTrigger
+- Lenis
+- Tailwind CSS
+- GLSL
+- Blender
+- Playwright
+
+These are candidates, not mandatory dependencies.
+
+Research their current official documentation, compatibility,
+maintenance status, licensing, and suitability before deciding
+on the final stack.
+
+Evaluate whether Next.js, Vite, Astro, or another foundation
+would best support this project.
+
+Consider:
+
+- Performance
+- Developer experience
+- SEO
+- Static generation
+- Image optimization
+- Animation lifecycle management
+- 3D rendering
+- Maintainability
+- Deployment cost
+- Mobile compatibility
+
+Avoid installing libraries simply because they are available.
+
+Establish clear ownership between the rendering engine,
+animation engine, scrolling system, and DOM.
+
+Avoid competing animation loops and unnecessary dependencies.
+
+Use a modular architecture that allows us to experiment with
+individual experiences without destabilizing the entire website.
+
+---
+
+# 8. AI-FIRST DEVELOPMENT WORKFLOW
+
+This is extremely important.
+
+I prefer an AI-assisted workflow throughout the entire project,
+including creative development and asset production.
+
+I already have Claude and Codex subscriptions.
+
+I want to maximize these existing subscriptions before considering
+additional paid applications, platforms, APIs, or services.
+
+My preferred role is:
+
+- Creative director
+- Decision maker
+- Provider of real business information and references
+- Reviewer of visual results
+- Product owner
+
+Your role is to handle or orchestrate:
+
+- Research
+- Creative direction
+- Design exploration
+- Technical planning
+- Environment setup
+- Implementation
+- Asset generation
+- Asset optimization
+- 3D modeling
+- Animation development
+- Testing
+- Debugging
+- Visual evaluation
+- Documentation
+
+Avoid requiring me to manually perform tasks that you or Codex
+can reasonably automate.
+
+For example, instead of telling me to learn Blender and manually
+create a coffee cup, investigate how you can programmatically
+generate the model, render it, evaluate the result, and refine
+it through Blender's Python API.
+
+When a task requires manual participation, explain exactly why
+and minimize the amount of work required from me.
+
+Do not silently incur additional costs or use separately billed
+APIs.
+
+---
+
+# 9. AI PRODUCT PHOTOGRAPHY WORKFLOW
+
+The business has existing photographs of its products.
+However, many of these photographs have poor lighting,
+low resolution, distracting backgrounds, or promotional
+text overlays.
+
+We previously experimented with ChatGPT's image generation
+capabilities using a low-quality promotional photograph of
+the Matcha Egg Brûlée.
+
+The generated result was significantly better, producing a
+professional studio-quality product photograph while retaining
+the recognizable cup, branding, drink, and caramelized topping.
+
+I liked this result and want to establish a repeatable
+AI-assisted product photography workflow.
+
+## Virtual photography studio
+
+Establish a consistent photographic direction across the
+product collection.
+
+For every product, use two references whenever possible:
+
+1. The original product photograph, which determines the
+   actual product identity, packaging, colors, ingredients,
+   proportions, and serving size.
+
+2. The approved Matcha Egg Brûlée studio photograph, which
+   determines the photography style, framing, lighting,
+   background, and composition.
+
+The second reference is exclusively a style reference.
+
+Never transfer the ingredients, colors, or product-specific
+characteristics of one drink into another.
+
+## Product photography requirements
+
+- Photorealistic commercial product photography
+- High-resolution output
+- Consistent camera perspective
+- Consistent framing and visual scale
+- Slightly elevated frontal camera angle for drinks
+- Soft directional studio lighting
+- Natural shadows
+- Realistic material definition
+- Accurate product appearance
+- Accurate printed branding
+- Clean professional presentation
+- No artificial overprocessing
+- No invented ingredients or decorations
+
+For the standard menu photographs, use a warm ivory seamless
+background and square composition.
+
+Explore other image formats when appropriate:
+
+- Transparent-background product cutouts
+- Dark cinematic product photography
+- Wide editorial hero compositions
+- Macro ingredient photography
+- Detailed product close-ups
+
+Do not automatically generate every possible variant for every
+product. Prioritize assets according to their visual importance
+and actual usage.
+
+## Generation capabilities
+
+Inspect the available Codex installation, supported skills,
+and tools for native image generation and image editing.
+
+Investigate whether Codex's built-in image generation capability,
+including $imagegen where available, can be invoked through our
+existing Codex Rescue workflow or through the official Codex CLI.
+
+Prefer the existing subscription-based built-in capabilities.
+
+Do not assume native image generation is available until verified.
+
+Do not use unofficial authentication workarounds or extract
+credentials.
+
+If automated image generation is unavailable, establish a
+fallback workflow where you:
+
+- Prepare the product references.
+- Generate the appropriate image-editing prompt.
+- Identify the exact files I need to attach to ChatGPT.
+- Allow me to return the generated image.
+- Inspect the result.
+- Organize, optimize, and integrate the approved asset.
+
+Create a reusable project-specific Claude skill for this
+workflow if appropriate.
+
+For example:
+
+/d17-photo cocoa
+/d17-photo eggspresso
+/d17-photo matcha
+/d17-photo spanish-latte
+
+The exact interface is yours to design.
+
+Maintain an asset registry tracking:
+
+- Product ID
+- Original reference
+- Generation prompt
+- Generated candidates
+- Revision history
+- Review status
+- Approved master
+- Optimized web variants
+- Associated website usage
+
+Preserve original files.
+
+Never overwrite an approved master.
+
+AI-generated product representations require verification
+against the actual product before public use.
+
+---
+
+# 10. AI-ASSISTED 3D ASSET PRODUCTION
+
+I want to explore actual 3D development.
+
+Investigate the following workflow:
+
+Claude or Codex
+→ Blender Python API
+→ Procedural geometry
+→ Materials and textures
+→ Lighting
+→ Camera setup
+→ Preview rendering
+→ Visual inspection
+→ Iterative refinement
+→ GLB/glTF export
+→ Three.js integration
+→ Browser testing
+→ Optimization
+
+Explore programmatic generation of:
+
+- Transparent plastic cups
+- Cup rims and lower ridges
+- Curved printed logo decals
+- Coffee materials
+- Matcha materials
+- Cocoa materials
+- Milk streaks
+- Cream layers
+- Caramelized sugar
+- Ice cubes
+- Condensation droplets
+- Wooden serving boards
+- Coasters
+- Other relevant environmental elements
+
+Prefer reusable, parameterized generators.
+
+For example, one reusable cup geometry with multiple material
+configurations may represent several products efficiently.
+
+Establish a distinction between:
+
+- High-quality offline rendering assets
+- Optimized real-time web assets
+- Baked textures
+- Procedural materials
+- Mobile fallback assets
+
+Investigate alternatives when appropriate:
+
+- Real-time WebGL
+- Pre-rendered animation sequences
+- Scroll-controlled video
+- Hybrid photographic and 3D compositions
+- Shader-based visual effects
+
+Evaluate these approaches based on visual quality,
+performance, development complexity, and creative flexibility.
+
+Do not assume that every visual effect must be rendered in
+real time.
+
+I want you to inspect generated renders visually and continue
+refining them when quality is insufficient.
+
+A successfully executed Blender script does not automatically
+mean the generated asset is visually acceptable.
+
+---
+
+# 11. CODEX RESCUE DELEGATION
+
+Use the installed codex-rescue capability proactively.
+
+First inspect its actual documentation, supported operations,
+and limitations.
+
+Establish a practical collaboration workflow between yourself
+and Codex.
+
+## Claude responsibilities
+
+- Creative direction
+- Requirements interpretation
+- Art direction
+- Visual identity
+- UX and information architecture
+- Motion choreography
+- Creative research
+- User communication
+- Technical orchestration
+- Integration decisions
+- Visual review
+- Final quality evaluation
+
+## Codex responsibilities
+
+Delegate suitable tasks such as:
+
+- Extensive technical exploration
+- Environment diagnostics
+- Architecture analysis
+- Complex implementation
+- Three.js and WebGL implementation
+- Mathematical animation problems
+- Blender Python scripting
+- Procedural geometry
+- Shader development
+- Asset processing
+- Image generation when supported
+- Refactoring
+- Debugging
+- Automated testing
+- Performance profiling
+- Browser automation
+- Accessibility audits
+
+These responsibilities are flexible.
+
+Use your judgment to determine which agent is best suited
+for each task.
+
+Avoid unnecessary delegation for trivial tasks.
+
+When delegating:
+
+- Provide adequate project context.
+- Specify the expected outcome.
+- Identify relevant references and constraints.
+- Establish ownership of files.
+- Avoid conflicting simultaneous modifications.
+- Review the returned implementation.
+- Verify results independently.
+- Integrate changes coherently.
+
+Do not blindly accept Codex's output.
+
+For complex visual tasks, use a feedback loop between
+implementation, rendering, inspection, and refinement.
+
+Avoid unnecessarily consuming tokens through repeated large
+context transfers. Use shared project documentation effectively.
+
+---
+
+# 12. DEVELOPMENT ENVIRONMENT
+
+My current development machine is:
+
+- Windows
+- Acer TravelMate P215-53
+- Intel Core i5-1135G7
+- 8 GB RAM
+- NVIDIA GeForce MX330, 2 GB VRAM
+- Intel Iris Xe integrated graphics
+- 512 GB SSD
+
+Take these limitations seriously when establishing our
+development workflow.
+
+Investigate and configure, when appropriate:
+
+- Node.js
+- Package manager
+- Git
+- Python
+- Blender
+- Blender command-line execution
+- Codex CLI
+- Codex Rescue
+- Playwright
+- Browser automation
+- Image processing utilities
+- 3D optimization utilities
+- Texture compression utilities
+
+Check what is already installed before installing anything.
+
+Avoid unnecessary duplicate installations and global packages.
+
+Prefer reproducible project-local configurations.
+
+For expensive 3D operations:
+
+- Use low-resolution previews during iteration.
+- Use configurable render quality.
+- Avoid unnecessarily heavy simulations.
+- Avoid running multiple memory-intensive processes
+  simultaneously.
+- Optimize geometry and textures early.
+- Use higher-quality rendering only when required.
+
+Research useful MCP servers, plugins, skills, and integrations
+that could improve our workflow.
+
+Evaluate their actual utility, security, compatibility,
+maintenance, and cost before recommending or installing them.
+
+Avoid accumulating tools that duplicate existing capabilities.
+
+---
+
+# 13. PERFORMANCE AND RESPONSIVENESS
+
+This website will be accessed by actual customers, many of
+whom may use smartphones and mobile data.
+
+The creative experience must account for:
+
+- Low-end mobile devices
+- Limited GPU capabilities
+- Slow internet connections
+- Touch interactions
+- Variable screen sizes
+- Different aspect ratios
+- Browser compatibility
+- Reduced-motion preferences
+- WebGL unavailability
+- Battery consumption
+
+Establish appropriate performance budgets after researching
+current best practices.
+
+Investigate:
+
+- Adaptive rendering quality
+- Dynamic pixel ratio
+- Lazy loading
+- Progressive asset loading
+- Texture compression
+- Geometry optimization
+- Efficient animation loops
+- Rendering only when necessary
+- Resource disposal
+- Responsive image generation
+- Static fallback experiences
+- Code splitting
+- Asset caching
+
+Avoid situations where customers are forced to download all
+3D assets before accessing basic business information.
+
+A simplified mobile experience is acceptable when it is
+intentionally designed and maintains the brand identity.
+
+The mobile version deserves its own creative direction and
+interaction design.
+
+---
+
+# 14. ANIMATION QUALITY STANDARDS
+
+I am particularly sensitive to animation sequencing and visual
+inconsistencies.
+
+Based on previous projects, I want you to explicitly prevent:
+
+- Animations starting before necessary assets are ready
+- Entrance animations working only after refreshing
+- Flash of unstyled content
+- Elements appearing above animated masks prematurely
+- Broken stacking contexts
+- Clipping issues
+- Abrupt transitions
+- Scroll jumping
+- Layout shifts
+- Overlapping typography
+- Unintentional horizontal scrolling
+- Animation state becoming inconsistent after navigation
+- Incorrect scroll restoration
+- Animations restarting unexpectedly
+- Multiple conflicting scroll handlers
+- Excessive animation delays
+
+Animations should feel connected and orchestrated.
+
+Develop a consistent motion language covering:
+
+- Easing
+- Timing
+- Duration
+- Staggering
+- Reveal behavior
+- Camera interpolation
+- Transition hierarchy
+- Hover interactions
+- Touch interactions
+- Loading behavior
+
+The website should communicate information effectively even
+when animations are disabled.
+
+---
+
+# 15. VISUAL TESTING AND QUALITY ASSURANCE
+
+Use Playwright and other appropriate browser inspection tools
+extensively.
+
+Do not rely exclusively on reading the source code to evaluate
+a visual implementation.
+
+Actually render the website.
+
+Capture and inspect screenshots.
+
+For scroll-driven experiences, inspect multiple positions
+throughout the animation timeline.
+
+Suggested checkpoints:
+
+- Initial page load
+- Beginning of animation
+- 25% progress
+- 50% progress
+- 75% progress
+- End of animation
+- Reverse scrolling
+- Fast scrolling
+- Refresh halfway through
+- Direct navigation to a later section
+
+Test representative viewport sizes, including:
+
+- 360 × 800
+- 390 × 844
+- 430 × 932
+- 768 × 1024
+- 1366 × 768
+- 1440 × 900
+- 1920 × 1080
+
+Include additional sizes whenever necessary.
+
+Inspect:
+
+- Composition
+- Typography
+- Alignment
+- Spacing
+- Visual hierarchy
+- Color consistency
+- Image quality
+- Motion continuity
+- Responsive behavior
+- Interaction feedback
+- Accessibility
+- Rendering performance
+- Browser console errors
+- Network and asset loading
+
+Use screenshots, recordings, or frame captures when appropriate.
+
+When you identify an issue, fix it and inspect the result again.
+
+Do not mark a visual task complete simply because the code
+compiles or automated tests pass.
+
+---
+
+# 16. PROJECT DOCUMENTATION AND PERSISTENT CONTEXT
+
+I want this project to maintain continuity across sessions,
+context resets, and agent handoffs.
+
+Establish a practical documentation structure.
+
+A possible starting structure:
+
+D17/
+├── CLAUDE.md
+├── AGENTS.md
+├── README.md
+├── .claude/
+│ ├── rules/
+│ └── skills/
+├── docs/
+│ ├── project-brief.md
+│ ├── creative-direction.md
+│ ├── brand-guidelines.md
+│ ├── technical-architecture.md
+│ ├── motion-design.md
+│ ├── storyboard.md
+│ ├── asset-pipeline.md
+│ ├── performance.md
+│ ├── testing.md
+│ ├── roadmap.md
+│ ├── decisions.md
+│ └── progress.md
+├── references/
+│ ├── branding/
+│ ├── photography/
+│ ├── websites/
+│ └── motion/
+├── studio/
+│ ├── photography/
+│ ├── blender/
+│ ├── generators/
+│ └── renders/
+├── experiments/
+├── data/
+├── scripts/
+└── web/
+
+You may improve this structure.
+
+Keep documentation practical, concise, and maintainable.
+
+Avoid unnecessary documentation that consumes context without
+contributing to development.
+
+CLAUDE.md should establish your persistent project instructions.
+
+AGENTS.md should establish shared instructions for Codex and
+other coding agents.
+
+Use more specific project rules and skills where beneficial.
+
+Maintain a record of:
+
+- Current project state
+- Completed milestones
+- Technical decisions
+- Creative decisions
+- Unresolved issues
+- Available assets
+- Remaining tasks
+- Next recommended action
+
+At the beginning of future sessions, determine the current
+project state from the repository and relevant documentation.
+
+I should not have to repeatedly explain the project.
+
+---
+
+# 17. EXISTING MATERIALS
+
+Some materials were previously prepared during our exploration
+with ChatGPT.
+
+These may include:
+
+- D17 logos
+- Original promotional images
+- Product photography
+- Menu screenshots
+- d17-menu.json
+- D17-motion-brief.md
+- AI-generated Matcha Egg Brûlée photograph
+- D17-AI-Starter.zip
+- Experimental Blender assets
+- Experimental GLB models
+- Blender Python generators
+- An experimental interactive 3D viewer
+
+I may provide these after initialization.
+
+Treat them as initial research, references, and experimental
+assets.
+
+They are not finalized production assets.
+
+Inspect and evaluate them before deciding whether to reuse,
+improve, or replace them.
+
+We are initializing a new project from scratch.
+
+Do not assume that these materials already exist in the
+current directory.
+
+When they become available, organize them without destroying
+or overwriting originals.
+
+---
+
+# 18. WORKING STYLE AND AUTONOMY
+
+I am giving you substantial creative freedom and technical
+authority.
+
+I want you to take initiative.
+
+Do not simply agree with every idea I provide.
+
+Challenge my assumptions when necessary.
+
+Identify weaknesses in my ideas and propose better approaches.
+
+If you discover something interesting during research that
+could significantly improve this project, present it even
+if I did not explicitly mention it.
+
+You may independently make routine, reversible decisions
+regarding:
+
+- Project organization
+- Coding conventions
+- Development utilities
+- Technical implementation details
+- Local experimentation
+- Reversible design refinements
+- Testing
+- Documentation
+- Performance improvements
+- Asset organization
+
+Consult me for:
+
+- Major changes in creative direction
+- Significant changes in project scope
+- Paid subscriptions or API usage
+- Destructive operations
+- Public deployment
+- Publishing business information
+- Decisions requiring the business owner's input
+- Final approval of major visual directions
+
+Do not stop after every small development task to ask for
+permission.
+
+Proceed through dependent tasks when the direction is clear.
+
+When reporting progress, clearly distinguish:
+
+- What you researched
+- What you implemented
+- What you actually tested
+- What remains unverified
+- What requires my decision
+
+Communicate naturally and explain interesting technical
+concepts when relevant, since learning creative development
+is one of my goals.
+
+---
+
+# 19. PROJECT DEVELOPMENT PHASES
+
+Organize the project into manageable phases.
+
+An initial proposed roadmap:
+
+Phase 0 — Environment and AI workflow setup
+Phase 1 — Creative research and reference exploration
+Phase 2 — Brand analysis and creative direction
+Phase 3 — Product photography workflow
+Phase 4 — 3D asset generation experiments
+Phase 5 — Motion and interaction prototypes
+Phase 6 — Technical architecture validation
+Phase 7 — Website foundation and design system
+Phase 8 — Main website implementation
+Phase 9 — Menu and business functionality
+Phase 10 — Responsive refinement
+Phase 11 — Performance and accessibility optimization
+Phase 12 — Visual QA and final refinement
+Phase 13 — Deployment preparation
+
+You may reorganize these phases after evaluating the project.
+
+I want to experiment before committing to an expensive
+implementation direction.
+
+Develop small isolated prototypes where appropriate.
+
+For example:
+
+- A realistic branded 3D cup.
+- A scroll-controlled camera moving around a product.
+- A seamless transition between dark and cream environments.
+- A typography reveal interacting with a 3D object.
+- A product transition between coffee, matcha, and cocoa.
+- A cinematic loading and entrance sequence.
+- A responsive product discovery interface.
+
+Evaluate the results and use them to inform the final website.
+
+---
+
+# 20. YOUR IMMEDIATE TASK — INITIALIZATION
+
+Begin with Phase 0.
+
+Do not immediately generate a complete website or generic
+landing page.
+
+I want to establish a strong creative and technical foundation
+first.
+
+Perform the following:
+
+1. Inspect the current working directory and existing files.
+
+2. Inspect your available capabilities, plugins, skills,
+   MCP integrations, and Codex Rescue configuration.
+
+3. Verify the actual availability of Codex and its supported
+   capabilities, including image generation where possible.
+
+4. Inspect my development environment and identify missing
+   tools required for this project.
+
+5. Research the current technical options and recommend a
+   suitable development stack.
+
+6. Assess the feasibility of fully AI-assisted 3D asset
+   production using Blender's Python API.
+
+7. Assess the feasibility of our AI-assisted product
+   photography workflow.
+
+8. Establish the initial project structure, documentation,
+   CLAUDE.md, AGENTS.md, and relevant persistent project rules.
+
+9. Establish a practical Claude–Codex collaboration workflow.
+
+10. Prepare reusable project-specific skills or commands
+    where they provide meaningful value.
+
+11. Establish a development roadmap with clear milestones,
+    dependencies, and acceptance criteria.
+
+12. Identify the initial business assets and references you
+    need from me, including their recommended folder locations.
+
+13. Perform appropriate environment setup and non-destructive
+    capability checks. Verify that configured tools actually
+    work where possible.
+
+14. Begin preliminary creative research when the foundational
+    setup is complete.
+
+At the end of initialization, present:
+
+- Environment readiness report
+- Available AI capabilities
+- Codex Rescue integration status
+- Recommended technology stack and reasoning
+- Recommended asset-generation workflow
+- Missing tools and dependencies
+- Existing limitations and risks
+- Project structure
+- Proposed development roadmap
+- Assets I should provide
+- Recommended first creative experiment
+- Any significant decisions that require my input
+
+Do not merely describe what you intend to do.
+
+Actually perform the research, inspections, initialization,
+documentation, and appropriate setup that you are capable
+of completing.
+
+You have the freedom to improve this entire plan.
+
+Our objective is to create something exceptional, explore
+the boundaries of AI-assisted creative development, and
+produce a website that I would be proud to present as a
+flagship portfolio project.
+
+Begin.

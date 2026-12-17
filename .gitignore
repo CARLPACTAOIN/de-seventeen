@@ -1,0 +1,21 @@
+node_modules/
+.tools/
+dist/
+.astro/
+.next/
+test-results/
+playwright-report/
+*.log
+.env*
+!.env.example
+# Large/binary studio outputs: keep out of git until we decide on LFS
+*.blend
+*.blend1
+studio/renders/**/*.png
+studio/blender/output/
+# Raw starter kit is kept on disk as an untouched original, not versioned
+D17-AI-Starter/
+# Raw owner material (includes customers' faces): local only, never pushed
+references/
+# Vercel CLI link
+.vercel/

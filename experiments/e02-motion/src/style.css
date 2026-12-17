@@ -1,0 +1,55 @@
+@import '@fontsource-variable/bodoni-moda/index.css';
+@import '@fontsource-variable/jost/index.css';
+:root { --paper:#faf6f0; --ink:#171411; --coffee:#603527; --display:"Bodoni Moda Variable",serif; }
+* { box-sizing:border-box }
+body,h1,h2 { margin:0 }
+body { background:var(--paper); color:var(--ink); font:18px/1.5 "Jost Variable",sans-serif }
+a { color:inherit; text-underline-offset:.24em }
+a:focus-visible { outline:2px solid currentColor }
+a:active { opacity:.75 }
+nav { position:fixed; bottom:16px; right:4vw; display:flex; background:var(--paper); color:var(--ink); font-size:14px; z-index:5 }
+nav a { padding:8px 10px; text-decoration:none }
+nav [aria-current],a:hover { text-decoration:underline }
+.index main { padding:6vh 6vw }
+.index h1 { font:400 10vw/1.1 var(--display); letter-spacing:-.045em; margin-bottom:6vh }
+.index section { border-top:1px solid; display:grid; grid-template-columns:40% auto; padding:2vh 0 }
+.index h2 { font:400 clamp(28px,3vw,60px)/1.15 var(--display) }
+.index a { display:block; padding:5px 0; text-decoration-color:#60352766 }
+@media(max-width:760px){.index section {display:block}.index h2 {margin-bottom:12px}}
+.stage { height:100svh; position:sticky; top:0; overflow:hidden; isolation:isolate; background:var(--ink); color:#f3ebdf }
+.plate,.paper,.ring,.front,.seal,.sweep { position:absolute; inset:0; pointer-events:none }
+.plate,.front img,.sweep { width:100%; height:100%; object-fit:cover }
+body:not(.ready) .stage > *, .torch:not(.ready) .series { visibility:hidden }
+.series { min-height:100svh; display:grid; align-content:center; gap:6svh; padding:10svh 6.5vw }
+.series h2 { width:fit-content; font:400 clamp(52px,7.4vw,128px)/1 var(--display); letter-spacing:-.045em; padding:.14em 0 }
+.trio { display:grid; grid-template-columns:repeat(3,1fr) }
+.trio img { display:block; width:100%; height:min(27vw,43svh); object-fit:contain }
+.trio > div,.series h2 { position:relative }
+header { position:fixed; inset:0 0 auto; z-index:3; display:flex; align-items:center; gap:12px; padding:16px 4vw; font-size:16px }
+header img { width:46px; opacity:0 }
+header a { margin-left:auto }
+.docked header img { opacity:1 }
+.docked header { background:var(--paper) }
+.seal,.front { transform-origin:0 0; aspect-ratio:1; right:auto; bottom:auto }
+.paper { background:var(--paper) url(/grain.png) }
+.ring { border:solid var(--coffee); border-radius:50%; inset:auto; left:50%; top:50%; transform:translate(-50%,-50%) }
+.torch .intro { height:82svh; display:grid; align-content:center; padding:0 6.5vw; background:var(--ink); color:#f3ebdf }
+.intro h1 { font:400 11vw/1 var(--display); letter-spacing:-.045em }
+.torch canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.reduced .intro { display:none }
+.type h1 { position:absolute; left:6.5vw; top:50%; transform-origin:0 50%; font:400 max(28px,min(11vw,19vh))/.98 var(--display); letter-spacing:-.045em }
+.front::before { content:""; position:absolute; inset:88% 6% -5%; background:radial-gradient(ellipse,#050302 20%,transparent 70%); z-index:-1 }
+.sweep { mask:url(/cup.webp) center/contain no-repeat; mix-blend-mode:screen }
+@media(max-aspect-ratio:4/5){
+ .type h1 { top:108px; font-size:max(28px,min(17vw,10svh)) }
+ .series h2 { font-size:12vw }
+ .trio img { height:28vw; width:100% }
+ .trio { margin-inline:-2vw; grid-template-columns:repeat(3,minmax(0,1fr)) }
+ header { font-size:14px }
+}
+
+
+
+header span,header a { background:var(--back); padding:2px 4px }
+.hinge.reduced .track { display:none }
+body:not(.ready) nav,.torch:not(.ready) .intro > * { visibility:hidden }

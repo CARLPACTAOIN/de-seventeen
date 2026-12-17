@@ -1,0 +1,6 @@
+# D17 project-only Codex settings (used by the codex:rescue runtime).
+# Default workspace-write sandbox blocks network and writes outside the repo,
+# which broke npm installs (EACCES on the npm cache, curl 000).
+[sandbox_workspace_write]
+network_access = true
+writable_roots = ['C:\Users\cjcar\AppData\Local\npm-cache']

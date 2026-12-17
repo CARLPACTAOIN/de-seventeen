@@ -1,0 +1,25 @@
+{
+  "cup_mm": {
+    "height": 115,
+    "top_diameter": 95,
+    "bottom_diameter": 60,
+    "rim_roll_radius": 1.45,
+    "wall_thickness": 0.38,
+    "base_ridge_count": 2,
+    "base_ridge_height": 0.72
+  },
+  "drinks": {
+    "matcha": {
+      "deep": [55, 106, 12],
+      "light": [148, 210, 46],
+      "milk": [249, 247, 209],
+      "cream": [255, 234, 187],
+      "cream_depth_mm": 13,
+      "amber": [235, 134, 13],
+      "toast": [75, 24, 4],
+      "seed": 17
+    },
+    "eggspresso": null,
+    "cocoa": null
+  }
+}

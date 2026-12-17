@@ -1,0 +1,1830 @@
+{
+  "brand": "De Seventeen Brew Haven",
+  "currency": "PHP",
+  "status": "Draft from the printed menu (references/menu, hi-res set received 2026-12-18) and promotional images. Verify with the owner before publishing.",
+  "notes": [
+    "Prices are whole Philippine pesos. Null means price not provided. Omit unknown prices in the UI. Single denotes an item with no named size.",
+    "pinOnPoster indicates a red pin in the supplied artwork. Its meaning is unconfirmed.",
+    "Use each category and item ID together to distinguish similarly named drinks.",
+    "Items with a 'placeholder' field contain FABRICATED values (user-approved 2026-12-17 for development). Replace before publishing.",
+    "Food add-ons (foodAddOnsPHP) are printed on the Food Menu page beside rice bowls, shawarma and pasta.",
+    "newOnPoster marks a 'NEW!' badge on the printed menu."
+  ],
+  "refreshersAddOnsPHP": {
+    "Nata": 10,
+    "Popping Boba": 15
+  },
+  "categories": [
+    {
+      "id": "premium-iced-espresso",
+      "group": "Coffee",
+      "title": "Premium Iced Espresso",
+      "note": "Specialty bean",
+      "items": [
+        {
+          "id": "premium-iced-espresso-americano",
+          "name": "Americano",
+          "prices": {
+            "Medium": 75,
+            "Large": 85
+          },
+          "description": "Bold espresso, softened with water"
+        },
+        {
+          "id": "premium-iced-espresso-cafe-latte",
+          "name": "Café Latte",
+          "prices": {
+            "Medium": 85,
+            "Large": 95
+          },
+          "description": "Espresso with silky milk"
+        },
+        {
+          "id": "premium-iced-espresso-spanish-latte",
+          "name": "Spanish Latte",
+          "prices": {
+            "Medium": 90,
+            "Large": 100
+          },
+          "description": "Sweet creamy espresso"
+        },
+        {
+          "id": "premium-iced-espresso-vanilla-latte",
+          "name": "Vanilla Latte",
+          "prices": {
+            "Medium": 100,
+            "Large": 110
+          },
+          "description": "Smooth espresso with vanilla cream"
+        },
+        {
+          "id": "premium-iced-espresso-coffee-mocha",
+          "name": "Coffee Mocha",
+          "prices": {
+            "Medium": 100,
+            "Large": 110
+          },
+          "description": "Chocolate espresso blend"
+        },
+        {
+          "id": "premium-iced-espresso-caramel-latte",
+          "name": "Caramel Latte",
+          "prices": {
+            "Medium": 100,
+            "Large": 110
+          },
+          "description": "Sweet caramel espresso"
+        },
+        {
+          "id": "premium-iced-espresso-caramel-macchiato",
+          "name": "Caramel Macchiato",
+          "prices": {
+            "Medium": 105,
+            "Large": 115
+          },
+          "description": "Creamy espresso with caramel and vanilla notes"
+        },
+        {
+          "id": "premium-iced-espresso-salted-caramel",
+          "name": "Salted Caramel",
+          "prices": {
+            "Medium": 105,
+            "Large": 115
+          },
+          "description": "Sweet caramel espresso with sea salt"
+        },
+        {
+          "id": "premium-iced-espresso-oreo-coffee-latte",
+          "name": "Oreo Coffee Latte",
+          "prices": {
+            "Medium": 105,
+            "Large": 115
+          },
+          "description": "Espresso blended with creamy Oreo sweetness"
+        },
+        {
+          "id": "premium-iced-espresso-butterscotch-latte",
+          "name": "Butterscotch Latte",
+          "prices": {
+            "Medium": 105,
+            "Large": 115
+          },
+          "description": "Rich buttery sweetness"
+        },
+        {
+          "id": "premium-iced-espresso-almond-latte",
+          "name": "Almond Latte",
+          "prices": {
+            "Medium": 105,
+            "Large": 115
+          },
+          "description": "Nutty and smooth"
+        },
+        {
+          "id": "premium-iced-espresso-biscoff-latte",
+          "name": "Biscoff Latte",
+          "prices": {
+            "Medium": 135,
+            "Large": 145
+          },
+          "description": "Spiced cookie espresso"
+        }
+      ]
+    },
+    {
+      "id": "iced-coffee",
+      "group": "Coffee",
+      "title": "Iced Coffee",
+      "note": "Commercial bean cold brew",
+      "items": [
+        {
+          "id": "iced-coffee-americano",
+          "name": "Americano",
+          "prices": {
+            "Regular": 35,
+            "Medium": 45,
+            "Large": 55
+          }
+        },
+        {
+          "id": "iced-coffee-coffee-latte",
+          "name": "Coffee Latte",
+          "prices": {
+            "Regular": 39,
+            "Medium": 55,
+            "Large": 65
+          }
+        },
+        {
+          "id": "iced-coffee-vanilla-latte",
+          "name": "Vanilla Latte",
+          "prices": {
+            "Regular": 39,
+            "Medium": 55,
+            "Large": 65
+          }
+        },
+        {
+          "id": "iced-coffee-spanish-latte",
+          "name": "Spanish Latte",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 39,
+            "Medium": 55,
+            "Large": 65
+          }
+        },
+        {
+          "id": "iced-coffee-coffee-mocha",
+          "name": "Coffee Mocha",
+          "prices": {
+            "Regular": 39,
+            "Medium": 55,
+            "Large": 65
+          }
+        },
+        {
+          "id": "iced-coffee-caramel-latte",
+          "name": "Caramel Latte",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 39,
+            "Medium": 55,
+            "Large": 65
+          }
+        },
+        {
+          "id": "iced-coffee-caramel-macchiato",
+          "name": "Caramel Macchiato",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 45,
+            "Medium": 59,
+            "Large": 69
+          }
+        },
+        {
+          "id": "iced-coffee-salted-caramel",
+          "name": "Salted Caramel",
+          "prices": {
+            "Regular": 45,
+            "Medium": 59,
+            "Large": 69
+          }
+        },
+        {
+          "id": "iced-coffee-oreo-coffee-latte",
+          "name": "Oreo Coffee Latte",
+          "prices": {
+            "Regular": 45,
+            "Medium": 59,
+            "Large": 69
+          }
+        },
+        {
+          "id": "iced-coffee-brown-sugar-latte",
+          "name": "Brown Sugar Latte",
+          "prices": {
+            "Regular": 45,
+            "Medium": 59,
+            "Large": 69
+          }
+        },
+        {
+          "id": "iced-coffee-butterscotch-latte",
+          "name": "Butterscotch Latte",
+          "prices": {
+            "Regular": 45,
+            "Medium": 59,
+            "Large": 69
+          }
+        },
+        {
+          "id": "iced-coffee-almond-latte",
+          "name": "Almond Latte",
+          "prices": {
+            "Regular": 45,
+            "Medium": 59,
+            "Large": 69
+          }
+        },
+        {
+          "id": "iced-coffee-biscoff-latte",
+          "name": "Biscoff Latte",
+          "prices": {
+            "Regular": 65,
+            "Medium": 85,
+            "Large": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "hot-drinks",
+      "group": "Hot drinks",
+      "title": "Hot Drinks",
+      "items": [
+        {
+          "id": "hot-drinks-hot-americano",
+          "name": "Hot Americano",
+          "prices": {
+            "Single": 80
+          }
+        },
+        {
+          "id": "hot-drinks-hot-cafe-latte",
+          "name": "Hot Cafe Latte",
+          "prices": {
+            "Single": 90
+          }
+        },
+        {
+          "id": "hot-drinks-hot-spanish-latte",
+          "name": "Hot Spanish Latte",
+          "prices": {
+            "Single": 95
+          }
+        },
+        {
+          "id": "hot-drinks-hot-caramel-latte",
+          "name": "Hot Caramel Latte",
+          "prices": {
+            "Single": 95
+          }
+        },
+        {
+          "id": "hot-drinks-hot-matcha-latte",
+          "name": "Hot Matcha Latte",
+          "prices": {
+            "Single": 65
+          }
+        },
+        {
+          "id": "hot-drinks-hot-choco",
+          "name": "Hot Choco",
+          "prices": {
+            "Single": 65
+          }
+        }
+      ],
+      "note": "Specialty bean"
+    },
+    {
+      "id": "vietnamese-egg-brulee-series",
+      "group": "Specials",
+      "title": "Vietnamese Egg Brûlée Series",
+      "note": "Featured in the promotional photos. Verify prices, sizes and availability.",
+      "items": [
+        {
+          "id": "vietnamese-egg-brulee-series-vietnamese-eggspresso",
+          "name": "Vietnamese Eggspresso",
+          "prices": {
+            "Single": 140
+          },
+          "placeholder": [
+            "prices"
+          ]
+        },
+        {
+          "id": "vietnamese-egg-brulee-series-matcha-egg-brulee",
+          "name": "Matcha Egg Brûlée",
+          "prices": {
+            "Single": 150
+          },
+          "placeholder": [
+            "prices"
+          ]
+        },
+        {
+          "id": "vietnamese-egg-brulee-series-cocoa-egg-brulee",
+          "name": "Cocoa Egg Brûlée",
+          "prices": {
+            "Single": 145
+          },
+          "placeholder": [
+            "prices"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oat-haven-series",
+      "group": "Specials",
+      "title": "Oat Haven Series",
+      "note": "Oatside and specialty espresso series",
+      "items": [
+        {
+          "id": "oat-haven-series-signature-oat-latte",
+          "name": "Signature Oat Latte",
+          "prices": {
+            "Medium": 109,
+            "Large": 129
+          }
+        },
+        {
+          "id": "oat-haven-series-sea-salt-oat-latte",
+          "name": "Sea Salt Oat Latte",
+          "prices": {
+            "Medium": 129,
+            "Large": 149
+          }
+        },
+        {
+          "id": "oat-haven-series-brown-sugar-shaken-espresso",
+          "name": "Brown Sugar Shaken Espresso",
+          "prices": {
+            "Medium": 119,
+            "Large": 139
+          }
+        },
+        {
+          "id": "oat-haven-series-matcha-oat-haven",
+          "name": "Matcha Oat Haven",
+          "prices": {
+            "Medium": 119,
+            "Large": 139
+          }
+        },
+        {
+          "id": "oat-haven-series-milo-oat-haven",
+          "name": "Milo Oat Haven",
+          "prices": {
+            "Medium": 109,
+            "Large": 129
+          }
+        }
+      ]
+    },
+    {
+      "id": "espresso-based-frappe",
+      "group": "Frappes",
+      "title": "Espresso Based Frappe",
+      "items": [
+        {
+          "id": "espresso-based-frappe-frappuccino",
+          "name": "Frappuccino",
+          "prices": {
+            "Medium": 105,
+            "Large": 115
+          }
+        },
+        {
+          "id": "espresso-based-frappe-caramel-macchiato",
+          "name": "Caramel Macchiato",
+          "pinOnPoster": true,
+          "prices": {
+            "Medium": 125,
+            "Large": 135
+          }
+        },
+        {
+          "id": "espresso-based-frappe-salted-caramel",
+          "name": "Salted Caramel",
+          "pinOnPoster": true,
+          "prices": {
+            "Medium": 125,
+            "Large": 135
+          }
+        },
+        {
+          "id": "espresso-based-frappe-oreo-coffee-latte",
+          "name": "Oreo Coffee Latte",
+          "prices": {
+            "Medium": 125,
+            "Large": 135
+          }
+        },
+        {
+          "id": "espresso-based-frappe-mocha",
+          "name": "Mocha",
+          "prices": {
+            "Medium": 120,
+            "Large": 130
+          }
+        }
+      ]
+    },
+    {
+      "id": "haven-series",
+      "group": "Other drinks",
+      "title": "Haven Series",
+      "items": [
+        {
+          "id": "haven-series-chocolate-haven",
+          "name": "Chocolate Haven",
+          "prices": {
+            "Regular": 45,
+            "Medium": 49,
+            "Large": 59
+          }
+        },
+        {
+          "id": "haven-series-strawberry-haven",
+          "name": "Strawberry Haven",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 45,
+            "Medium": 49,
+            "Large": 59
+          }
+        },
+        {
+          "id": "haven-series-caramel-haven",
+          "name": "Caramel Haven",
+          "prices": {
+            "Regular": 47,
+            "Medium": 50,
+            "Large": 60
+          }
+        },
+        {
+          "id": "haven-series-blueberry-haven",
+          "name": "Blueberry Haven",
+          "prices": {
+            "Regular": 47,
+            "Medium": 50,
+            "Large": 60
+          }
+        },
+        {
+          "id": "haven-series-mango-haven",
+          "name": "Mango Haven",
+          "prices": {
+            "Regular": 47,
+            "Medium": 50,
+            "Large": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "matcha-series",
+      "group": "Matcha",
+      "title": "Matcha Series",
+      "items": [
+        {
+          "id": "matcha-series-matcha-latte",
+          "name": "Matcha Latte",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 35,
+            "Medium": 50,
+            "Large": 60
+          }
+        },
+        {
+          "id": "matcha-series-strawberry-matcha",
+          "name": "Strawberry Matcha",
+          "prices": {
+            "Regular": 39,
+            "Medium": 55,
+            "Large": 65
+          }
+        },
+        {
+          "id": "matcha-series-oreo-matcha",
+          "name": "Oreo Matcha",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 39,
+            "Medium": 55,
+            "Large": 65
+          }
+        },
+        {
+          "id": "matcha-series-choco-matcha",
+          "name": "Choco Matcha",
+          "prices": {
+            "Regular": 39,
+            "Medium": 55,
+            "Large": 65
+          }
+        },
+        {
+          "id": "matcha-series-caramel-matcha",
+          "name": "Caramel Matcha",
+          "prices": {
+            "Regular": 39,
+            "Medium": 55,
+            "Large": 65
+          }
+        },
+        {
+          "id": "matcha-series-vanilla-matcha",
+          "name": "Vanilla Matcha",
+          "prices": {
+            "Regular": 39,
+            "Medium": 55,
+            "Large": 65
+          }
+        },
+        {
+          "id": "matcha-series-salted-matcha",
+          "name": "Salted Matcha",
+          "prices": {
+            "Regular": 39,
+            "Medium": 55,
+            "Large": 65
+          }
+        },
+        {
+          "id": "matcha-series-dirty-matcha",
+          "name": "Dirty Matcha",
+          "prices": {
+            "Regular": 39,
+            "Medium": 55,
+            "Large": 65
+          }
+        },
+        {
+          "id": "matcha-series-espresso-matcha",
+          "name": "Espresso Matcha",
+          "pinOnPoster": true,
+          "prices": {
+            "Medium": 105,
+            "Large": 115
+          }
+        },
+        {
+          "id": "matcha-series-matcha-creamcheese",
+          "name": "Matcha Creamcheese",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 60,
+            "Medium": 69,
+            "Large": 75
+          }
+        },
+        {
+          "id": "matcha-series-choco-matcha-creamcheese",
+          "name": "Choco Matcha Creamcheese",
+          "prices": {
+            "Regular": 65,
+            "Medium": 75,
+            "Large": 79
+          }
+        },
+        {
+          "id": "matcha-series-oreo-matcha-creamcheese",
+          "name": "Oreo Matcha Creamcheese",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 65,
+            "Medium": 75,
+            "Large": 79
+          }
+        }
+      ]
+    },
+    {
+      "id": "cream-base-frappe",
+      "group": "Frappes",
+      "title": "Cream Base Frappe",
+      "items": [
+        {
+          "id": "cream-base-frappe-matcha",
+          "name": "Matcha",
+          "pinOnPoster": true,
+          "prices": {
+            "Medium": 77,
+            "Large": 87
+          }
+        },
+        {
+          "id": "cream-base-frappe-vanilla",
+          "name": "Vanilla",
+          "prices": {
+            "Medium": 77,
+            "Large": 87
+          }
+        },
+        {
+          "id": "cream-base-frappe-cookies-cream",
+          "name": "Cookies & Cream",
+          "pinOnPoster": true,
+          "prices": {
+            "Medium": 77,
+            "Large": 87
+          }
+        },
+        {
+          "id": "cream-base-frappe-strawberry",
+          "name": "Strawberry",
+          "prices": {
+            "Medium": 77,
+            "Large": 87
+          }
+        },
+        {
+          "id": "cream-base-frappe-mango",
+          "name": "Mango",
+          "prices": {
+            "Medium": 77,
+            "Large": 87
+          }
+        },
+        {
+          "id": "cream-base-frappe-brown-sugar",
+          "name": "Brown Sugar",
+          "prices": {
+            "Medium": 85,
+            "Large": 95
+          }
+        },
+        {
+          "id": "cream-base-frappe-butterscotch",
+          "name": "Butterscotch",
+          "prices": {
+            "Medium": 85,
+            "Large": 95
+          }
+        },
+        {
+          "id": "cream-base-frappe-java-chips",
+          "name": "Java Chips",
+          "prices": {
+            "Medium": 85,
+            "Large": 95
+          }
+        },
+        {
+          "id": "cream-base-frappe-biscoff",
+          "name": "Biscoff",
+          "pinOnPoster": true,
+          "prices": {
+            "Medium": 95,
+            "Large": 110
+          }
+        }
+      ]
+    },
+    {
+      "id": "flavored-soda",
+      "group": "Refreshers",
+      "title": "Flavored Soda",
+      "items": [
+        {
+          "id": "flavored-soda-blueberry",
+          "name": "Blueberry",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 45,
+            "Medium": 50,
+            "Large": 55
+          }
+        },
+        {
+          "id": "flavored-soda-green-apple",
+          "name": "Green Apple",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 45,
+            "Medium": 50,
+            "Large": 55
+          }
+        },
+        {
+          "id": "flavored-soda-strawberry",
+          "name": "Strawberry",
+          "prices": {
+            "Regular": 45,
+            "Medium": 50,
+            "Large": 55
+          }
+        },
+        {
+          "id": "flavored-soda-lychee",
+          "name": "Lychee",
+          "prices": {
+            "Regular": 45,
+            "Medium": 50,
+            "Large": 55
+          }
+        },
+        {
+          "id": "flavored-soda-four-season",
+          "name": "Four Season",
+          "prices": {
+            "Regular": 49,
+            "Medium": 55,
+            "Large": 59
+          }
+        },
+        {
+          "id": "flavored-soda-ocean-breeze",
+          "name": "Ocean Breeze",
+          "prices": {
+            "Regular": 49,
+            "Medium": 55,
+            "Large": 59
+          }
+        },
+        {
+          "id": "flavored-soda-mango",
+          "name": "Mango",
+          "prices": {
+            "Regular": 49,
+            "Medium": 55,
+            "Large": 59
+          }
+        },
+        {
+          "id": "flavored-soda-mixed-berries",
+          "name": "Mixed Berries",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 49,
+            "Medium": 55,
+            "Large": 59
+          }
+        },
+        {
+          "id": "flavored-soda-passion-fruit",
+          "name": "Passion Fruit",
+          "prices": {
+            "Regular": 49,
+            "Medium": 55,
+            "Large": 59
+          }
+        }
+      ]
+    },
+    {
+      "id": "lemonade-soda",
+      "group": "Refreshers",
+      "title": "Lemonade Soda",
+      "items": [
+        {
+          "id": "lemonade-soda-blueberry",
+          "name": "Blueberry",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 55,
+            "Medium": 60,
+            "Large": 65
+          }
+        },
+        {
+          "id": "lemonade-soda-green-apple",
+          "name": "Green Apple",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 55,
+            "Medium": 60,
+            "Large": 65
+          }
+        },
+        {
+          "id": "lemonade-soda-strawberry",
+          "name": "Strawberry",
+          "prices": {
+            "Regular": 55,
+            "Medium": 60,
+            "Large": 65
+          }
+        },
+        {
+          "id": "lemonade-soda-lychee",
+          "name": "Lychee",
+          "prices": {
+            "Regular": 59,
+            "Medium": 65,
+            "Large": 69
+          }
+        },
+        {
+          "id": "lemonade-soda-four-season",
+          "name": "Four Season",
+          "prices": {
+            "Regular": 59,
+            "Medium": 65,
+            "Large": 69
+          }
+        },
+        {
+          "id": "lemonade-soda-ocean-breeze",
+          "name": "Ocean Breeze",
+          "prices": {
+            "Regular": 59,
+            "Medium": 65,
+            "Large": 69
+          }
+        },
+        {
+          "id": "lemonade-soda-mango",
+          "name": "Mango",
+          "prices": {
+            "Regular": 59,
+            "Medium": 65,
+            "Large": 69
+          }
+        },
+        {
+          "id": "lemonade-soda-mixed-berries",
+          "name": "Mixed Berries",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 59,
+            "Medium": 65,
+            "Large": 69
+          }
+        },
+        {
+          "id": "lemonade-soda-passion-fruit",
+          "name": "Passion Fruit",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 59,
+            "Medium": 65,
+            "Large": 69
+          }
+        }
+      ]
+    },
+    {
+      "id": "yogurt-series",
+      "group": "Refreshers",
+      "title": "Yogurt Series",
+      "items": [
+        {
+          "id": "yogurt-series-blueberry",
+          "name": "Blueberry",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 55,
+            "Medium": 60,
+            "Large": 65
+          }
+        },
+        {
+          "id": "yogurt-series-green-apple",
+          "name": "Green Apple",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 55,
+            "Medium": 60,
+            "Large": 65
+          }
+        },
+        {
+          "id": "yogurt-series-strawberry",
+          "name": "Strawberry",
+          "prices": {
+            "Regular": 55,
+            "Medium": 60,
+            "Large": 65
+          }
+        },
+        {
+          "id": "yogurt-series-lychee",
+          "name": "Lychee",
+          "prices": {
+            "Regular": 59,
+            "Medium": 65,
+            "Large": 69
+          }
+        },
+        {
+          "id": "yogurt-series-four-season",
+          "name": "Four Season",
+          "prices": {
+            "Regular": 59,
+            "Medium": 65,
+            "Large": 69
+          }
+        },
+        {
+          "id": "yogurt-series-ocean-breeze",
+          "name": "Ocean Breeze",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 59,
+            "Medium": 65,
+            "Large": 69
+          }
+        },
+        {
+          "id": "yogurt-series-mango",
+          "name": "Mango",
+          "prices": {
+            "Regular": 59,
+            "Medium": 65,
+            "Large": 69
+          }
+        },
+        {
+          "id": "yogurt-series-mixed-berries",
+          "name": "Mixed Berries",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 59,
+            "Medium": 65,
+            "Large": 69
+          }
+        },
+        {
+          "id": "yogurt-series-passion-fruit",
+          "name": "Passion Fruit",
+          "prices": {
+            "Regular": 59,
+            "Medium": 65,
+            "Large": 69
+          }
+        }
+      ]
+    },
+    {
+      "id": "milktea",
+      "group": "Milk tea",
+      "title": "Milktea",
+      "items": [
+        {
+          "id": "milktea-red-velvet-creamcheese",
+          "name": "Red Velvet Creamcheese",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 50,
+            "Medium": 60,
+            "Large": 65
+          }
+        },
+        {
+          "id": "milktea-mango-creamcheese",
+          "name": "Mango Creamcheese",
+          "prices": {
+            "Regular": 50,
+            "Medium": 60,
+            "Large": 65
+          }
+        },
+        {
+          "id": "milktea-dark-chocolate",
+          "name": "Dark Chocolate",
+          "prices": {
+            "Regular": 50,
+            "Medium": 60,
+            "Large": 65
+          }
+        },
+        {
+          "id": "milktea-wintermelon",
+          "name": "Wintermelon",
+          "prices": {
+            "Regular": 40,
+            "Medium": 50,
+            "Large": 55
+          }
+        },
+        {
+          "id": "milktea-okinawa",
+          "name": "Okinawa",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 40,
+            "Medium": 50,
+            "Large": 55
+          }
+        },
+        {
+          "id": "milktea-cookies-and-cream",
+          "name": "Cookies and Cream",
+          "pinOnPoster": true,
+          "prices": {
+            "Regular": 40,
+            "Medium": 50,
+            "Large": 55
+          }
+        },
+        {
+          "id": "milktea-taro",
+          "name": "Taro",
+          "prices": {
+            "Regular": 40,
+            "Medium": 50,
+            "Large": 55
+          }
+        }
+      ]
+    },
+    {
+      "id": "milktea-frappe",
+      "group": "Frappes",
+      "title": "Milktea Frappe",
+      "items": [
+        {
+          "id": "milktea-frappe-red-velvet-creamcheese",
+          "name": "Red Velvet Creamcheese",
+          "pinOnPoster": true,
+          "prices": {
+            "Medium": 85,
+            "Large": 95
+          }
+        },
+        {
+          "id": "milktea-frappe-mango-creamcheese",
+          "name": "Mango Creamcheese",
+          "prices": {
+            "Medium": 85,
+            "Large": 95
+          }
+        },
+        {
+          "id": "milktea-frappe-dark-chocolate",
+          "name": "Dark Chocolate",
+          "prices": {
+            "Medium": 85,
+            "Large": 95
+          }
+        },
+        {
+          "id": "milktea-frappe-wintermelon",
+          "name": "Wintermelon",
+          "prices": {
+            "Medium": 77,
+            "Large": 87
+          }
+        },
+        {
+          "id": "milktea-frappe-okinawa",
+          "name": "Okinawa",
+          "pinOnPoster": true,
+          "prices": {
+            "Medium": 77,
+            "Large": 87
+          }
+        },
+        {
+          "id": "milktea-frappe-taro",
+          "name": "Taro",
+          "prices": {
+            "Medium": 77,
+            "Large": 87
+          }
+        }
+      ]
+    },
+    {
+      "id": "fresh-fruit-smoothie",
+      "group": "Refreshers",
+      "title": "Fresh Fruit Smoothie",
+      "items": [
+        {
+          "id": "fresh-fruit-smoothie-mango",
+          "name": "Mango",
+          "pinOnPoster": true,
+          "prices": {
+            "Medium": 50,
+            "Large": 65
+          }
+        },
+        {
+          "id": "fresh-fruit-smoothie-avocado",
+          "name": "Avocado",
+          "prices": {
+            "Medium": 50,
+            "Large": 65
+          },
+          "pinOnPoster": true
+        },
+        {
+          "id": "fresh-fruit-smoothie-melon",
+          "name": "Melon",
+          "prices": {
+            "Medium": 50,
+            "Large": 65
+          }
+        },
+        {
+          "id": "fresh-fruit-smoothie-strawberry",
+          "name": "Strawberry",
+          "prices": {
+            "Medium": 75,
+            "Large": 85
+          }
+        },
+        {
+          "id": "fresh-fruit-smoothie-dragon-fruit",
+          "name": "Dragon Fruit",
+          "prices": {
+            "Medium": 75,
+            "Large": 85
+          }
+        }
+      ]
+    },
+    {
+      "id": "iced-pitcher",
+      "group": "Other drinks",
+      "title": "Iced Pitcher",
+      "items": [
+        {
+          "id": "iced-pitcher-lemon-iced-tea",
+          "name": "Lemon Iced Tea",
+          "prices": {
+            "Pitcher": 50
+          }
+        },
+        {
+          "id": "iced-pitcher-four-seasons",
+          "name": "Four Seasons",
+          "prices": {
+            "Pitcher": 50
+          }
+        },
+        {
+          "id": "iced-pitcher-cucumber-lemonade",
+          "name": "Cucumber Lemonade",
+          "prices": {
+            "Pitcher": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "bottled-softdrinks",
+      "group": "Other drinks",
+      "title": "Bottled Softdrinks",
+      "note": "Poster gives category prices. Confirm available sizes per brand.",
+      "items": [
+        {
+          "id": "bottled-softdrinks-coke",
+          "name": "Coke",
+          "prices": {
+            "Swakto": 25,
+            "Mismo": 30
+          }
+        },
+        {
+          "id": "bottled-softdrinks-sprite",
+          "name": "Sprite",
+          "prices": {
+            "Swakto": 25,
+            "Mismo": 30
+          }
+        },
+        {
+          "id": "bottled-softdrinks-mountain-dew",
+          "name": "Mountain Dew",
+          "prices": {
+            "Swakto": 25,
+            "Mismo": 30
+          }
+        },
+        {
+          "id": "bottled-softdrinks-royal",
+          "name": "Royal",
+          "prices": {
+            "Swakto": 25,
+            "Mismo": 30
+          }
+        },
+        {
+          "id": "bottled-softdrinks-sting",
+          "name": "Sting",
+          "prices": {
+            "Swakto": 25,
+            "Mismo": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "solo-snacks",
+      "group": "Snacks",
+      "title": "Solo Snacks",
+      "items": [
+        {
+          "id": "solo-snacks-fries-overload",
+          "name": "Fries Overload",
+          "prices": {
+            "Single": 59
+          }
+        },
+        {
+          "id": "solo-snacks-fries-overload-with-meat",
+          "name": "Fries Overload with Meat",
+          "pinOnPoster": true,
+          "prices": {
+            "Single": 69
+          }
+        },
+        {
+          "id": "solo-snacks-flavored-fries",
+          "name": "Flavored Fries",
+          "description": "Cheese, sour cream or BBQ",
+          "prices": {
+            "Medium": 50,
+            "Large": 60
+          }
+        },
+        {
+          "id": "solo-snacks-macaroni-overload",
+          "name": "Macaroni Overload",
+          "prices": {
+            "Single": 85
+          },
+          "newOnPoster": true
+        },
+        {
+          "id": "solo-snacks-macaroni-overload-with-meat",
+          "name": "Macaroni Overload with Meat",
+          "prices": {
+            "Single": 95
+          }
+        },
+        {
+          "id": "solo-snacks-nachos",
+          "name": "Nachos",
+          "pinOnPoster": true,
+          "prices": {
+            "Single": 79
+          }
+        },
+        {
+          "id": "solo-snacks-nachos-fries",
+          "name": "Nachos Fries",
+          "prices": {
+            "Single": 89
+          }
+        },
+        {
+          "id": "solo-snacks-chicken-skin",
+          "name": "Chicken Skin",
+          "description": "Vinegar, cheese, sour cream or BBQ",
+          "prices": {
+            "Single": 75
+          },
+          "newOnPoster": true
+        },
+        {
+          "id": "solo-snacks-kropek",
+          "name": "Kropek",
+          "prices": {
+            "Single": 35
+          }
+        },
+        {
+          "id": "solo-snacks-shanghai-4",
+          "name": "Shanghai (4)",
+          "prices": {
+            "Single": 30
+          },
+          "pinOnPoster": true
+        },
+        {
+          "id": "solo-snacks-homemade-siomai-7",
+          "name": "Homemade Siomai (7)",
+          "prices": {
+            "Single": 25
+          }
+        },
+        {
+          "id": "solo-snacks-siomai-5",
+          "name": "Siomai (5)",
+          "prices": {
+            "Single": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "barkada-snacks",
+      "group": "Snacks",
+      "title": "Barkada Snacks",
+      "note": "For 3–5 people",
+      "items": [
+        {
+          "id": "barkada-snacks-fries-overload",
+          "name": "Fries Overload",
+          "prices": {
+            "Single": 150
+          }
+        },
+        {
+          "id": "barkada-snacks-fries-overload-with-meat",
+          "name": "Fries Overload with Meat",
+          "prices": {
+            "Single": 180
+          }
+        },
+        {
+          "id": "barkada-snacks-flavored-fries",
+          "name": "Flavored Fries",
+          "description": "Cheese, sour cream or BBQ",
+          "prices": {
+            "Single": 140
+          }
+        },
+        {
+          "id": "barkada-snacks-kropek",
+          "name": "Kropek",
+          "prices": {
+            "Single": 99
+          }
+        },
+        {
+          "id": "barkada-snacks-platter-1",
+          "name": "Platter 1",
+          "description": "Fries Overload, kropek, 4 pieces of Shanghai and 5 hotdog balls",
+          "prices": {
+            "Single": 159
+          }
+        },
+        {
+          "id": "barkada-snacks-platter-2",
+          "name": "Platter 2",
+          "description": "4 slices of grilled cheese sandwich, siomai and nachos",
+          "prices": {
+            "Single": 189
+          }
+        },
+        {
+          "id": "barkada-snacks-platter-3",
+          "name": "Platter 3",
+          "description": "4 slices of clubhouse sandwich, fries and kropek",
+          "prices": {
+            "Single": 179
+          }
+        }
+      ]
+    },
+    {
+      "id": "waffles",
+      "group": "Snacks",
+      "title": "Waffles",
+      "items": [
+        {
+          "id": "waffles-classic",
+          "name": "Classic",
+          "prices": {
+            "Whole": 40,
+            "Half": 20
+          }
+        },
+        {
+          "id": "waffles-caramel",
+          "name": "Caramel",
+          "prices": {
+            "Whole": 50,
+            "Half": 25
+          }
+        },
+        {
+          "id": "waffles-chocolate",
+          "name": "Chocolate",
+          "prices": {
+            "Whole": 50,
+            "Half": 25
+          }
+        },
+        {
+          "id": "waffles-yema",
+          "name": "Yema",
+          "prices": {
+            "Whole": 50,
+            "Half": 25
+          }
+        },
+        {
+          "id": "waffles-strawberry",
+          "name": "Strawberry",
+          "prices": {
+            "Whole": 50,
+            "Half": 25
+          }
+        },
+        {
+          "id": "waffles-blueberry",
+          "name": "Blueberry",
+          "prices": {
+            "Whole": 50,
+            "Half": 25
+          }
+        },
+        {
+          "id": "waffles-nutella",
+          "name": "Nutella",
+          "pinOnPoster": true,
+          "prices": {
+            "Whole": 60,
+            "Half": 30
+          }
+        },
+        {
+          "id": "waffles-nutella-almond",
+          "name": "Nutella Almond",
+          "prices": {
+            "Whole": 65,
+            "Half": 35
+          }
+        },
+        {
+          "id": "waffles-oreo",
+          "name": "Oreo",
+          "prices": {
+            "Whole": 65,
+            "Half": 35
+          }
+        },
+        {
+          "id": "waffles-biscoff",
+          "name": "Biscoff",
+          "pinOnPoster": true,
+          "prices": {
+            "Whole": 70,
+            "Half": 35
+          }
+        }
+      ]
+    },
+    {
+      "id": "sandwich",
+      "group": "Sandwiches",
+      "title": "Sandwich",
+      "items": [
+        {
+          "id": "sandwich-grilled-cheese",
+          "name": "Grilled Cheese",
+          "prices": {
+            "Single": 49
+          }
+        },
+        {
+          "id": "sandwich-egg-cheese",
+          "name": "Egg & Cheese",
+          "pinOnPoster": true,
+          "prices": {
+            "Single": 59
+          }
+        },
+        {
+          "id": "sandwich-chicken-ham-cheese",
+          "name": "Chicken Ham & Cheese",
+          "prices": {
+            "Single": 59
+          }
+        },
+        {
+          "id": "sandwich-chicken-ham-egg",
+          "name": "Chicken Ham & Egg",
+          "prices": {
+            "Single": 59
+          }
+        },
+        {
+          "id": "sandwich-egg-chicken-ham-cheese",
+          "name": "Egg, Chicken Ham & Cheese",
+          "pinOnPoster": true,
+          "prices": {
+            "Single": 69
+          }
+        },
+        {
+          "id": "sandwich-tuna-egg",
+          "name": "Tuna & Egg",
+          "prices": {
+            "Single": 69
+          }
+        }
+      ]
+    },
+    {
+      "id": "overload-sandwiches",
+      "group": "Sandwiches",
+      "title": "Overload Sandwiches",
+      "note": "All four list lettuce, tomato, cucumber, D17’s secret dressing, egg and a choice of bread. All Veggies lists egg.",
+      "options": {
+        "breadExtraPHP": {
+          "White Bread": 0,
+          "Wheat Bread": 10
+        },
+        "eggStyle": [
+          "Boiled",
+          "Scrambled",
+          "Fried"
+        ],
+        "addOnsPHP": {
+          "Cheese": 12,
+          "Egg": 15,
+          "Dressing": 10
+        }
+      },
+      "items": [
+        {
+          "id": "overload-sandwiches-chicken-overload",
+          "name": "Chicken Overload",
+          "description": "Chicken fillet and cheese",
+          "prices": {
+            "Single": 149
+          }
+        },
+        {
+          "id": "overload-sandwiches-ham-overload",
+          "name": "Ham Overload",
+          "description": "Chicken ham and cheese",
+          "prices": {
+            "Single": 139
+          }
+        },
+        {
+          "id": "overload-sandwiches-sausage-overload",
+          "name": "Sausage Overload",
+          "description": "Chicken sausage and cheese",
+          "prices": {
+            "Single": 145
+          }
+        },
+        {
+          "id": "overload-sandwiches-all-veggies-overload",
+          "name": "All Veggies Overload",
+          "description": "Carrots",
+          "prices": {
+            "Single": 129
+          }
+        }
+      ]
+    },
+    {
+      "id": "sandwich-combo",
+      "group": "Sandwiches",
+      "title": "Sandwich Combo",
+      "note": "Order in pairs (minimum 2). Mixing and matching with other combos is allowed.",
+      "items": [
+        {
+          "id": "sandwich-combo-sandwich-and-drink",
+          "name": "Sandwich & Drink",
+          "prices": {
+            "Single": 99
+          },
+          "description": "Half overload sandwich of your choice and a drink: Coke, Royal, Sprite, Dutchmill, Chuckie or Alaska Fruitti Yo!"
+        },
+        {
+          "id": "sandwich-combo-sandwich-and-nachos",
+          "name": "Sandwich & Nachos",
+          "prices": {
+            "Single": 110
+          },
+          "description": "Half overload sandwich of your choice and D17's signature nachos"
+        },
+        {
+          "id": "sandwich-combo-sandwich-and-fries",
+          "name": "Sandwich & Fries",
+          "prices": {
+            "Single": 110
+          },
+          "description": "Half overload sandwich of your choice and Fries Overload or Flavored Fries"
+        }
+      ]
+    },
+    {
+      "id": "rice-meals",
+      "group": "Meals",
+      "title": "Rice Meals",
+      "items": [
+        {
+          "id": "rice-meals-flavored-chicken-fillet",
+          "name": "Flavored Chicken Fillet",
+          "description": "Honey Butter, Teriyaki, Buffalo Wings or Sweet Chili",
+          "prices": {
+            "Single": 99
+          }
+        },
+        {
+          "id": "rice-meals-chicken-ala-king",
+          "name": "Chicken Ala King",
+          "prices": {
+            "Single": 99
+          }
+        },
+        {
+          "id": "rice-meals-burger-steak-1-pc",
+          "name": "Burger Steak (1 pc)",
+          "description": "With egg",
+          "prices": {
+            "Single": 75
+          }
+        },
+        {
+          "id": "rice-meals-burger-steak-2-pcs",
+          "name": "Burger Steak (2 pcs)",
+          "description": "With mixed vegetables",
+          "prices": {
+            "Single": 85
+          }
+        },
+        {
+          "id": "rice-meals-burger-steak-supreme",
+          "name": "Burger Steak Supreme",
+          "description": "2 pieces with fries and egg",
+          "prices": {
+            "Single": 119
+          }
+        }
+      ]
+    },
+    {
+      "id": "rice-bowl-chicken-tocino",
+      "group": "Meals",
+      "title": "Rice Bowl: Chicken Tocino",
+      "items": [
+        {
+          "id": "rice-bowl-chicken-tocino-rb1",
+          "name": "RB1",
+          "prices": {
+            "Single": 79
+          },
+          "description": "With egg and rice"
+        },
+        {
+          "id": "rice-bowl-chicken-tocino-rb2",
+          "name": "RB2",
+          "prices": {
+            "Single": 99
+          },
+          "description": "With dumplings, egg and rice"
+        },
+        {
+          "id": "rice-bowl-chicken-tocino-rb3",
+          "name": "RB3",
+          "prices": {
+            "Single": 99
+          },
+          "description": "With special siomai, egg and rice",
+          "pinOnPoster": true
+        },
+        {
+          "id": "rice-bowl-chicken-tocino-rb4",
+          "name": "RB4",
+          "prices": {
+            "Single": 110
+          },
+          "description": "With chicken ham, egg and rice"
+        },
+        {
+          "id": "rice-bowl-chicken-tocino-rb5",
+          "name": "RB5",
+          "prices": {
+            "Single": 99
+          },
+          "description": "With Shanghai, egg and rice",
+          "pinOnPoster": true
+        }
+      ]
+    },
+    {
+      "id": "rice-bowl-beef-tapa",
+      "group": "Meals",
+      "title": "Rice Bowl: Beef Tapa",
+      "items": [
+        {
+          "id": "rice-bowl-beef-tapa-rb6",
+          "name": "RB6",
+          "prices": {
+            "Single": 89
+          },
+          "description": "With egg and rice"
+        },
+        {
+          "id": "rice-bowl-beef-tapa-rb7",
+          "name": "RB7",
+          "prices": {
+            "Single": 105
+          },
+          "description": "With dumplings, egg and rice"
+        },
+        {
+          "id": "rice-bowl-beef-tapa-rb8",
+          "name": "RB8",
+          "prices": {
+            "Single": 105
+          },
+          "description": "With special siomai, egg and rice",
+          "pinOnPoster": true
+        },
+        {
+          "id": "rice-bowl-beef-tapa-rb9",
+          "name": "RB9",
+          "prices": {
+            "Single": 120
+          },
+          "description": "With chicken ham, egg and rice"
+        },
+        {
+          "id": "rice-bowl-beef-tapa-rb10",
+          "name": "RB10",
+          "prices": {
+            "Single": 105
+          },
+          "description": "With Shanghai, egg and rice",
+          "pinOnPoster": true
+        }
+      ]
+    },
+    {
+      "id": "shawarma",
+      "group": "Meals",
+      "title": "Shawarma",
+      "items": [
+        {
+          "id": "shawarma-wrap-overload",
+          "name": "Shawarma Wrap Overload",
+          "prices": {
+            "Single": 85
+          },
+          "pinOnPoster": true
+        },
+        {
+          "id": "shawarma-rice",
+          "name": "Shawarma Rice",
+          "prices": {
+            "Single": 75
+          },
+          "pinOnPoster": true
+        }
+      ]
+    },
+    {
+      "id": "pasta",
+      "group": "Meals",
+      "title": "Pasta",
+      "items": [
+        {
+          "id": "pasta-carbonara-solo",
+          "name": "Carbonara Solo",
+          "prices": {
+            "Single": 75
+          },
+          "pinOnPoster": true
+        },
+        {
+          "id": "pasta-carbonara-fries-iced-tea",
+          "name": "Carbonara with Fries & Iced Tea",
+          "prices": {
+            "Single": 139
+          }
+        },
+        {
+          "id": "pasta-spaghetti-solo",
+          "name": "Spaghetti Solo",
+          "prices": {
+            "Single": 75
+          }
+        },
+        {
+          "id": "pasta-spaghetti-fries-iced-tea",
+          "name": "Spaghetti with Fries & Iced Tea",
+          "prices": {
+            "Single": 139
+          }
+        }
+      ]
+    }
+  ],
+  "foodAddOnsPHP": {
+    "Plain Rice": 20,
+    "Java Rice": 15,
+    "Egg": 15,
+    "Cheese": 10,
+    "Meat": 15
+  }
+}

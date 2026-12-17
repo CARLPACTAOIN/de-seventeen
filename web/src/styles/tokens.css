@@ -1,0 +1,33 @@
+@layer tokens {
+  :root {
+    --roast: #171411;
+    --ink: #351e16;
+    --paper: #fcf8ef;
+    --spice: #9a4825;
+    --line: #ded4c5;
+    --secondary: #675548;
+    --gold: #eac28e;
+    --night: #2a1913;
+    --title: 'Cormorant Garamond', Georgia, serif;
+    --cream: #faf6f0;
+    --oat: #efe2d2;
+    --ivory: #f3ebdf;
+    --espresso: #603527;
+    --amber: #d98a2e;
+    --matcha: #7db04a;
+    --cocoa: #5a3a33;
+    --display: 'Bodoni Moda Variable', Georgia, serif;
+    --text: 'Jost Variable', Arial, sans-serif;
+    --s1: 4px;
+    --s2: 8px;
+    --s3: 12px;
+    --s4: 16px;
+    --s5: 24px;
+    --s6: 32px;
+    --s7: 48px;
+    --s8: 64px;
+    --s9: 96px;
+    --content: 1200px;
+    --gutter: clamp(16px, 4vw, 48px);
+  }
+}

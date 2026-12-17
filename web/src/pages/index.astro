@@ -1,0 +1,149 @@
+---
+import dining from '../assets/interior/dining-corner.jpg';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import menu from '../../../data/menu.draft.json';
+import business from '../../../data/business.json';
+import { Image, getImage } from 'astro:assets';
+import '../styles/home.css';
+import plate from '../assets/hero/plate.webp';
+import cup from '../assets/hero/cup.webp';
+import topDown from '../assets/hero/top.webp';
+import seal from '../assets/hero/seal.webp';
+import trioEggspresso from '../assets/hero/trio-eggspresso.webp';
+import trioMatcha from '../assets/hero/trio-matcha.webp';
+import trioCocoa from '../assets/hero/trio-cocoa.webp';
+
+// Size variants for the layers the hero script injects; it picks the smallest one that covers the screen.
+const variants = async (src: ImageMetadata, widths: number[]) =>
+  Promise.all(widths.filter(w => w < src.width).concat(src.width).map(async w =>
+    [w, (await getImage({ src, width: w, format: 'webp', quality: 78 })).src] as const));
+const sources = {
+  top: await variants(topDown, [480, 720, 960]),
+  seal: await variants(seal, [320, 480, 720]),
+};
+
+type Item = { id: string; name: string; prices?: Record<string, number | null> };
+const priceOf = (i: Item) => Object.values(i.prices ?? {}).filter((v): v is number => typeof v === 'number');
+// Egg Brûlée trio: copy describes only what is visible in the photos (draft, owner to confirm)
+const trioMeta: Record<string, { img: ImageMetadata; line: string }> = {
+  'vietnamese-egg-brulee-series-vietnamese-eggspresso': { img: trioEggspresso, line: 'Bold espresso under the cream.' },
+  'vietnamese-egg-brulee-series-matcha-egg-brulee': { img: trioMatcha, line: 'Earthy matcha with milk.' },
+  'vietnamese-egg-brulee-series-cocoa-egg-brulee': { img: trioCocoa, line: 'Cocoa with chocolate streaks.' },
+};
+const series = menu.categories.find(c => c.id === 'vietnamese-egg-brulee-series')!;
+const trio = (series.items as Item[]).filter(i => trioMeta[i.id]).map(i => {
+  const p = priceOf(i);
+  return { ...i, ...trioMeta[i.id], price: p.length ? Math.min(...p) : null };
+});
+
+const featured = trio.find(i => i.img === trioMatcha)!;
+const { address, hours, messenger, phone, services } = business;
+const shortcuts = [
+  ['coffee', 'Coffee', 'M11 36h49q-2 25-24 25T11 36ZM11 36c0-11 49-11 49 0M16 36q20 10 39 0M35 37c-18-6-3-8 0-4 5-5 17 0 0 4ZM60 40c19-6 14 16-5 14M22 58C-12 61 7 71 36 71S86 61 51 58M15 64q21 5 43 0M26 29c-10-9 9-11 2-20M38 28c-10-9 10-12 2-22M49 29c-7-6 6-10 2-17'],
+  ['other-drinks', 'Other drinks', 'M19 19h42l-5 52H24ZM20 24h40M61 18a10 10 0 1 1-1 17M61 25l10 4m-10-4 9-5M33 19 23 6l-7-2M38 19 34 8M43 44l8-36 14-4M22 41q10-6 18 0t19 0M28 32l10-4 4 10-10 4ZM45 49l8 3-3 9-8-3ZM29 51l2 14'],
+  ['food', 'Food', 'M6 43l37-28q4-3 9 1l21 23q3 6-4 7L10 50q-7-1-4-7ZM8 51q3 7 10 3t11 0 12 0 12-1 10-1 9-4M8 57q-1 10 7 9l52-4q6 0 5-9M24 30l18 12M32 24l21 17M40 18l24 23M22 42l30-25M35 42l23-19M48 41l16-12M11 45l57-4'],
+];
+const tel = 'tel:' + phone.replace(/\s/g, '');
+const local = phone.replace(/^\+63 /, '0');
+const day = hours.find(h => !('closed' in h && h.closed)) as { days: string[]; open: string; close: string };
+const closed = hours.filter(h => 'closed' in h && h.closed).flatMap(h => h.days);
+const t = (s: string) => { const [h, m] = s.split(':').map(Number); return `${(h % 12) || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'AM' : 'PM'}`; };
+const dayName: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
+---
+<BaseLayout page="Home" hero>
+  <noscript><style>.track { height: auto !important; } .stage { position: relative !important; } .series { margin-top: 0 !important; } .home .top { background: var(--cream); } .home header { color: var(--espresso); } .home .brand-seal { opacity: 1; }</style></noscript>
+  <section class="track" aria-label={featured.name}>
+    <div class="stage" data-sources={JSON.stringify(sources)}>
+      <Image class="plate" src={plate} widths={[640,960,1280,plate.width]} sizes="max(100vw, 178svh)" quality={78} alt="" loading="eager" />
+      <div class="hero-copy">
+        <p class="location">USM Avenue · Kabacan</p>
+        <h1><span>Meet me at</span> <em>Seventeen.</em></h1>
+        <div class="hero-actions">
+          <a class="btn" href="/menu">View menu</a>
+          <a href="#series">Explore the series</a>
+        </div>
+      </div>
+      <div class="cup-slot">
+        <div class="front" aria-hidden="true">
+          <Image src={cup} widths={[480,720,1024,cup.width]} sizes="(max-aspect-ratio: 4/5) 112vw, min(105vw, 93svh)" quality={82} alt="" loading="eager" fetchpriority="high" />
+          <div class="sweep"></div>
+        </div>
+        <p class="caption">
+          <svg aria-hidden="true" viewBox="0 0 60 90"><path d="M7 87Q34 50 41 9M29 48Q15 24 43 3Q53 32 29 48ZM22 61Q-1 50 6 22Q28 37 22 61L9 30M18 70Q25 41 57 40Q48 69 18 70L50 45M30 40l-4-12m8 1 9-9M15 47l-8-6m23 21 13-4"/></svg>
+          {featured.name}
+        </p>
+      </div>
+      <a class="scroll-cue" href="#series">Scroll to discover</a>
+      <div class="trim" aria-hidden="true"></div>
+    </div>
+    <img class="seal" alt="" aria-hidden="true" />
+  </section>
+  <div class="frames">
+    <figure><Image src={topDown} widths={[480, 720, 960]} sizes="min(90vw, 65svh)" quality={78} alt="Torched sugar crust from above" /><figcaption>{featured.name}</figcaption></figure>
+    <figure><Image src={seal} widths={[320, 480, 720]} sizes="min(62vw, 42svh)" quality={78} alt="" /><figcaption>De Seventeen Brew Haven</figcaption></figure>
+  </div>
+
+  <section id="series" class="series wrap">
+    <div class="series-head">
+      <p class="eyebrow">De Seventeen signatures</p>
+      <h2>The Egg <em>Brûlée</em> Series</h2>
+      <p class="lead">Three iced drinks under egg cream and a crust of torched sugar.</p>
+    </div>
+    <ul class="trio">
+      {trio.map(i => (
+        <li>
+          <div class="drink">
+            <Image src={i.img} widths={[320, 480, 640]} sizes="(max-width: 740px) 34vw, min(22vw, 260px)" quality={78} alt={i.name} />
+            <svg aria-hidden="true" viewBox="0 0 60 90">
+              {i.img === trioEggspresso ?
+                <path d="M8 86Q42 45 36 8M35 32Q3 29 10 4Q33 7 35 32L14 10M32 43Q37 20 57 22Q56 42 32 43L52 26M27 55l-9-10m5 17 14-6M18 46a8 8 0 1 1-16 0 8 8 0 1 1 16 0M7 42l3 2 2-3M51 56a8 8 0 1 1-16 0 8 8 0 1 1 16 0M41 52l3 2 2-3M37 70a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/> :
+                i.img === trioMatcha ?
+                <path d="M7 87Q34 50 41 9M29 48Q15 24 43 3Q53 32 29 48ZM22 61Q-1 50 6 22Q28 37 22 61L9 30M18 70Q25 41 57 40Q48 69 18 70L50 45M30 40l-4-12m8 1 9-9M15 47l-8-6m23 21 13-4"/> :
+                <path d="M12 85Q6 66 22 36Q39 9 52 28Q63 47 38 68Q25 79 12 85ZM12 85Q13 37 46 23M12 85Q38 61 51 27M12 85Q22 44 49 25M12 85Q52 56 53 30M49 24l5-12M52 17Q33-3 16 11Q33 28 52 17L23 12"/>}
+            </svg>
+          </div>
+          <div class="description">
+            <h3>{i.name}</h3>
+            <p>{i.line}</p>
+            {i.price !== null && <strong>₱{i.price}</strong>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="menu" class="entrance">
+    <div class="wrap stripe">
+      <div><h2>Explore <br /><em>the menu</em></h2><a class="btn" href="/menu?view=all">View full menu</a></div>
+      <nav class="tiles" aria-label="Menu categories">
+        {shortcuts.map(([slug, label, path]) => (
+          <a href={'/menu?group=' + slug}>
+            <svg aria-hidden="true" viewBox="0 0 80 80"><path d={path} /></svg>{label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <section id="visit" class="visit wrap">
+    <figure class="room">
+      <Image class="interior" src={dining} widths={[480, 800, 1200]} sizes="(max-width: 850px) 92vw, min(50vw, 660px)" alt="The dining corner at night: a spiral lamp and fairy lights above white tables, with the lit De Seventeen sign on the back wall" />
+      <Image class="stamp" src={seal} width={280} alt="" />
+    </figure>
+    <div>
+      <p class="eyebrow">Visit us in Kabacan</p>
+      <h2>See you at <em>Seventeen.</em></h2>
+      <dl class="details">
+        <div><dt><span class="sr">Address</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0" /></svg></dt><dd>{address.street}, {address.district}<br />{address.city}, {address.province}</dd></div>
+        <div><dt><span class="sr">Hours</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2" /></svg></dt><dd>{dayName[day.days[0]]}–{dayName[day.days[day.days.length - 1]]}, {t(day.open)}–{t(day.close)}{closed.length > 0 && <><br />Closed {closed.map(d => dayName[d] + 's').join(', ')}</>}</dd></div>
+        <div><dt><span class="sr">Call</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4l4-2 4 6-3 3q2 4 6 6l3-3 5 3-1 4C13 24 0 11 3 4Z" /></svg></dt><dd><a href={tel}>{local}</a></dd></div>
+        <div><dt><span class="sr">Services</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17a9 9 0 0 1 18 0ZM2 20h20M12 8V5m-2 0h4" /></svg></dt><dd>{services.join(' · ')}</dd></div>
+      </dl>
+      <div class="actions"><a class="btn brown" href={business.directionsUrl}>Get directions</a><a class="under" href={messenger}>Message us on Facebook</a></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../scripts/hero.ts';
+</script>

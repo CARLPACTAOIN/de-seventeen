@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AddOns from '../components/AddOns.astro';
+import menu from '../../../data/menu.draft.json';
+import { groups } from '../menu-groups';
+import '../styles/menu.css';
+
+const categories = new Map(menu.categories.map(c => [c.id, c]));
+const mapped = groups.flatMap(g => g.chips.flatMap(chip => chip.categories));
+if (mapped.length !== menu.categories.length || new Set(mapped).size !== mapped.length ||
+    categories.size !== mapped.length || mapped.some(id => !categories.has(id))) {
+  throw new Error('Every menu category must occur exactly once in menu-groups.ts');
+}
+const names = new Map<string, Set<string>>();
+for (const category of categories.values()) {
+  for (const { name } of category.items) {
+    if (!names.has(name)) names.set(name, new Set());
+    names.get(name)!.add(category.id);
+  }
+}
+const offered = (prices: Record<string, number | null>) =>
+  Object.entries(prices).filter((entry): entry is [string, number] => entry[1] != null);
+---
+<BaseLayout page="Menu">
+  <div class="wrap intro">
+    <h1>Our <em>menu</em></h1>
+    <div class="search">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="query" type="search" aria-label="Search the menu" placeholder="Search the menu" disabled />
+      <button hidden aria-label="Clear search">×</button>
+      <span class="sr" role="status"></span>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="wrap">
+      <nav class="tabs" aria-label="Menu groups">
+        {groups.map(g => <a href={'#group-' + g.id} data-group={g.id}>{g.label}</a>)}
+        <a href="?view=all" data-group="all">Full menu</a>
+      </nav>
+      {groups.map(g => (
+        <nav class="chips" aria-label={g.label} data-for={g.id} hidden>
+          {g.chips.map(chip => <a href={`?group=${g.id}&sub=${chip.id}`} data-sub={chip.id}>{chip.label}</a>)}
+          {g.id === 'other-drinks' && <a href="?group=coffee&sub=hot">Hot choco &amp; matcha</a>}
+        </nav>
+      ))}
+    </div>
+  </div>
+  <div id="results" class="wrap">
+    <div id="empty" hidden>
+      <p>Nothing matches “<span></span>”.</p>
+      <button>Clear search</button>
+      <a href="?view=all">Browse the full menu</a>
+    </div>
+    {groups.map(g => (
+      <section id={'group-' + g.id}>
+        <h2>{g.label}</h2>
+        {g.chips.map(chip => (
+          <div class="categories" data-chip={chip.id}>
+            {chip.categories.map(id => {
+              const { group, title, note, items, options } = categories.get(id)!;
+              const entries = items.map(i => offered(i.prices ?? {}));
+              const single = entries.filter(e => e.length <= 1).length > items.length / 2;
+              const sizes = single ? [] : [...new Set(entries.flatMap(e => e.map(([size]) => size)))];
+              return (
+                <article id={id} data-legacy={group.toLowerCase().replaceAll(' ', '-')}>
+                  <h3 id={id + '-title'}>{title}</h3>
+                  {note && !sizes.length && <p class="note">{note}</p>}
+                  <table aria-labelledby={id + '-title'}>
+                    {!!sizes.length && <thead><tr>
+                      <th scope="col"><span class="sr">Item</span>{note && <span class="note">{note}</span>}</th>
+                      {sizes.map(size => <th scope="col">{size}</th>)}
+                    </tr></thead>}
+                    <tbody>
+                      {items.map((item, index) => (
+                        <tr data-id={item.id}>
+                          <th scope="row">
+                            <span class="name">{item.name}</span>
+                            {names.get(item.name)!.size > 1 && <span class="source">{title}</span>}
+                            {'newOnPoster' in item && item.newOnPoster && <span class="new">New</span>}
+                            {'description' in item && <small>{item.description}</small>}
+                          </th>
+                          {single ? <td>
+                            {entries[index].map(([size, price], j) => <>{j > 0 && ' · '}<span data-size={size}>{entries[index].length > 1 && size + ' '}₱{price}</span></>)}
+                            {entries[index].length > 0 && 'placeholder' in item && item.placeholder && <small>unverified</small>}
+                          </td> : sizes.map(size => {
+                            const price = entries[index].find(([key]) => key === size)?.[1];
+                            return <td>{price == null ? <span class="dash" aria-label="Not offered">–</span> : <span data-size={size}>₱{price}</span>}</td>;
+                          })}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {options && <>
+                    <AddOns prices={{ ...('breadExtraPHP' in options ? options.breadExtraPHP : {}), ...('addOnsPHP' in options ? options.addOnsPHP : {}) }} />
+                    {'eggStyle' in options && <p>Egg style: {options.eggStyle.join(', ')}</p>}
+                  </>}
+                </article>
+              );
+            })}
+            {chip.id === 'refreshers' && <AddOns prices={menu.refreshersAddOnsPHP} />}
+          </div>
+        ))}
+        {g.id === 'food' && <AddOns label="Add-ons for rice bowls, shawarma and pasta" prices={menu.foodAddOnsPHP} />}
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+<script>
+  import '../menu';
+</script>
