@@ -1,0 +1,9 @@
+# Upload only what the site build needs: web/ and data/
+/*
+!/web
+!/data
+web/node_modules
+web/dist
+web/.astro
+web/test-results
+web/debug.log
