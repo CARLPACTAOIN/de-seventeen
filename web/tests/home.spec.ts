@@ -149,6 +149,8 @@ for (const [width, height] of [[390, 844], [1366, 768]]) {
     await page.route('**/top.*.webp', async route => { await gate; await route.continue(); });
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => document.fonts.ready);
+    // Measure the resting composition, not a frame of the first-load entrance.
+    await page.evaluate(() => (window as unknown as { d17StopEntrance?: () => void }).d17StopEntrance?.());
     const cup = page.locator('.front img');
     await cup.evaluate(img => (img as HTMLImageElement).decode());
     const initial = await cup.boundingBox();

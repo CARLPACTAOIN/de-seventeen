@@ -24,6 +24,8 @@ const noindex = business.placeholderFields.length > 0;
   </head>
   <body class:list={{ home: hero }}>
     <a class="skip" href="#main">Skip to content</a>
+    <!-- Box-less wrapper: lets the home entrance reach the header divider and the hero with one root. -->
+    <div class="page" data-d17-root={hero ? '' : undefined}>
     <div class="top">
     <header class="wrap">
       <a class="brand" href="/" aria-label={`${name}, home`}><Image class="brand-seal" src={seal} width={48} height={48} densities={[1, 2]} loading="eager" alt="" /><span>De Seventeen<span class="brand-sub">Brew Haven</span></span></a>
@@ -32,6 +34,7 @@ const noindex = business.placeholderFields.length > 0;
         <a href="/menu" aria-current={page === 'Menu' ? 'page' : undefined}>Menu</a>
         <a href={hero ? "#visit" : "/#visit"}>Visit us</a>
       </nav>
+      {hero && <i class="rule" data-d17-in="rule" aria-hidden="true"></i>}
     </header>
     </div>
     {hero && <script is:inline>
@@ -41,6 +44,7 @@ const noindex = business.placeholderFields.length > 0;
       new ResizeObserver(measureHeader).observe(topBar);
     </script>}
     <main id="main"><slot /></main>
+    </div>
     <footer class="wrap">
       <div>{name}</div>
       <nav aria-label="Social"><a href={facebook}>Facebook</a><a href={instagram}>Instagram</a></nav>

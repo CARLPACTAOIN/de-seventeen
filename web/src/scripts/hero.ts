@@ -59,7 +59,9 @@ function measure(stage: HTMLElement) {
   return {
     w, h, x, y, side, cy, radius, header, mobile,
     navStart: distance(nav.left) - 12, navMid: distance(nav.left + nav.width / 2), navEnd: distance(nav.right) + 12,
-    titleX: $('h1', stage).getBoundingClientRect().left - rect.left,
+    // Content-box left of each headline span: the caught light is positioned per span (they are word-sized).
+    words: [...stage.querySelectorAll<HTMLElement>('h1 [data-d17-in]')].map(el =>
+      [el, el.getBoundingClientRect().left + parseFloat(getComputedStyle(el).paddingLeft) - rect.left] as const),
     target: $('.brand-seal').getBoundingClientRect(),
     corner: Math.hypot(w / 2, cy) + 1,
   };
@@ -127,7 +129,7 @@ function animate(stage: HTMLElement) {
     sweep.backgroundPosition = `${(beam - left) * side / size}px 0`;
     sweep.opacity = String(Math.sin(Math.PI * light));
     title.setProperty('--band', `${2 * band}px`);
-    title.setProperty('--beam', `${beam - view.titleX}px`);
+    for (const [el, left] of view.words) el.style.setProperty('--beam', `${beam - left}px`);
 
     // Match the two stills at the same ellipse. Only the overhead surface opens.
     const rx = mix(cfg.rimRx * size, radius, rise);

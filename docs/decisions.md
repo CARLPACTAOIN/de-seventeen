@@ -32,3 +32,9 @@ Format: date — decision — why — status (proposed / accepted / reversed)
 - The build reads `../data/*.json`, so keep Vercel's "Include files outside the root directory" setting on (default).
 - `references/` is git-ignored: raw owner material, includes customers' faces. Local only.
 - Every page gets `noindex, nofollow` while `business.placeholderFields` is non-empty. Production stays blocked until the placeholders are gone (hard rule).
+
+## 2026-12-18 — First-load hero entrance
+- One entrance implementation: `web/src/scripts/D17-Entrance.mjs` (Web Animations, fill backwards; base CSS is the resting hero). It runs inline after the hero markup so it precedes first paint; the GSAP scroll controller stays independent.
+- `.cup-slot` is centred with margins instead of `translate(-50%,-50%)` so it forms no stacking context; this lets the shade (z1) sit over the cup and the rim glint (z2) over the shade, with hero text at z3.
+- No `mix-blend-mode` on the glint: a screen-blended layer over the animating shade showed a lighter box in Chrome.
+- `.sweep` now rests at opacity 0 (hero.ts drives it); before, an unmasked gold band showed whenever the cup image loaded late.

@@ -11,6 +11,10 @@
   .home { --edge: 7.5vw; --hero-header: 109px; }
   .home .top header { width: auto; margin-inline: var(--edge); padding: clamp(8px,2svh,18px) 0; border-color: #f3c58e40; color: #fff5e3; }
   .home:is(.light,.static) .top header { color: var(--espresso); border-color: #60352730; }
+  /* The divider is drawn by .rule over the header's (now transparent) border, so the entrance can draw it in. */
+  .home .top header { position: relative; border-bottom-color: transparent; }
+  .home .top .rule { position: absolute; inset: auto 0 -1px; height: 1px; background: #f3c58e40; pointer-events: none; }
+  .home:is(.light,.static) .top .rule { background: #60352730; }
   /* Keep links readable while the wipe straddles the navigation. */
   .wiping .top nav { --backdrop: var(--roast); }
   .wiping.light .top nav { --backdrop: var(--paper); }
@@ -31,30 +35,48 @@
   .stage { height: var(--stage); position: sticky; top: 0; overflow: hidden; isolation: isolate;
     background: var(--roast); color: #fff5e3; padding-top: var(--hero-header); display: flex; align-items: center; }
   .plate, .stage::before { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .plate { object-fit: cover; z-index: -2; }
+  .plate { object-fit: cover; }
+  .visual, .shade-clip { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .visual { z-index: -2; }
+  .visual .scene, .front .scene, .glint-scene { position: absolute; inset: 0; }
   .stage::before { content: ""; z-index: -1; background: linear-gradient(90deg,#100803bf,transparent 65%),linear-gradient(transparent 77%,#110803ed); }
-  .hero-copy { flex: none; margin: 0 0 6svh var(--edge); }
+  .hero-copy { flex: none; margin: 0 0 6svh var(--edge); position: relative; z-index: 3; }
   .location, .caption, .hero-actions, .scroll-cue { display: flex; align-items: center; gap: 12px; }
   .location { font-size: clamp(.72rem,1vw,.92rem); font-weight: 600; text-transform: uppercase; letter-spacing: .17em; color: #f3c58e; }
   .location::before, .location::after { content: ""; width: 3em; height: 1px; background: currentColor; opacity: .65; }
   .location::after { display: none; }
   .home .stage h1 { font: 700 min(8.8vw,15.5svh)/.94 var(--title); letter-spacing: -.04em; margin: 2.6svh 0 5svh; white-space: nowrap; }
-  .stage h1 span, .stage h1 em { display: block; }
+  .stage h1 { display: flow-root; } /* keeps the clip wrapper's negative margins inside the h1 */
+  .stage h1 > span, .stage h1 em { display: block; }
+  .stage h1 [data-d17-in] { display: inline-block; }
+  /* Only the first line is clipped; the padding leaves room for ascenders, descenders and overhang. */
+  .stage h1 .line { overflow: hidden; padding: .16em .1em .14em; margin: -.16em -.1em -.14em; }
+  .stage h1 [data-d17-in="name"] { padding: 0 .14em; margin: 0 -.14em; }
   .stage h1 em { color: #f3c58e; font-size: 1.12em; }
   .hero-actions { gap: clamp(16px,2.5vw,36px); font-size: 1rem; }
   .hero-actions a { white-space: nowrap; }
-  .hero-actions .btn { background: #fff5e3; padding-inline: clamp(20px,2.5vw,36px); min-height: 52px; font-size: inherit; }
+  /* The links keep their boxes in place; the inner spans carry the visuals the entrance lifts. */
+  .hero-actions .btn, .hero-actions .btn:hover { padding: 0; min-height: 0; background: none; font-size: inherit; }
+  .hero-actions .btn > span { display: flex; align-items: center; justify-content: center; width: 100%; border-radius: 40px;
+    background: #fff5e3; padding: 12px clamp(20px,2.5vw,36px); min-height: 52px; }
+  .hero-actions .btn:hover > span { background: var(--gold); }
+  .hero-actions a + a { text-decoration: none; }
+  .hero-actions a + a > span { display: inline-block; text-decoration: underline 1px #fff5e370; }
   .hero-actions a + a, .scroll-cue { color: inherit; text-decoration-thickness: 1px; text-decoration-color: #fff5e370; }
   .hero-actions a + a:hover, .scroll-cue:hover { color: #f3c58e; }
-  .cup-slot { position: absolute; left: 72%; top: calc(48% + var(--hero-header) * .23); transform: translate(-50%,-50%);
-    width: min(45vw, 73svh, max(190px, 100svh - var(--hero-header) - 86px)); aspect-ratio: 1; pointer-events: none; }
-  .caption { position: absolute; top: calc(100% + 2svh); width: 100%; justify-content: center;
+  /* Centred with margins, not a transform: the slot must not form a stacking context, so the glint can sit above the shade. */
+  .cup-slot { --cup: min(45vw, 73svh, max(190px, 100svh - var(--hero-header) - 86px));
+    position: absolute; left: 72%; top: calc(48% + var(--hero-header) * .23); margin: calc(var(--cup) / -2) 0 0 calc(var(--cup) / -2);
+    width: var(--cup); aspect-ratio: 1; pointer-events: none; }
+  .caption { position: absolute; z-index: 3; top: calc(100% + 2svh); width: 100%; justify-content: center;
     font: italic 700 clamp(1.15rem,1.6vw,1.55rem)/1.2 var(--title); white-space: nowrap; }
+  .caption > span, .scroll-cue > span { display: flex; align-items: center; gap: 12px; }
   .caption svg { width: 19px; fill: none; stroke: #f3c58e; stroke-width: 3; stroke-linecap: round; }
-  .scroll-cue { position: absolute; bottom: 4svh; left: var(--edge); font-size: .88rem; text-decoration: none; }
-  .scroll-cue::before { content: ""; width: 14px; height: 24px; border: 1px solid var(--gold); border-radius: 10px;
+  .scroll-cue { position: absolute; z-index: 3; bottom: 4svh; left: var(--edge); font-size: .88rem; text-decoration: none; }
+  .scroll-cue > span::before { content: ""; width: 14px; height: 24px; border: 1px solid var(--gold); border-radius: 10px;
     background: radial-gradient(ellipse 1px 3px at 50% 28%, var(--gold) 90%,transparent); }
-  .trim { position: absolute; inset: auto 0 0; height: 8px; opacity: .6;
+  .trim { position: absolute; z-index: 3; inset: auto 0 0; height: 8px; opacity: .6; }
+  .trim > i { position: absolute; inset: 0;
     background: repeating-linear-gradient(45deg,transparent 0 5px,#dba46e 5px 6px,transparent 6px 10px),
                 repeating-linear-gradient(-45deg,transparent 0 5px,#dba46e 5px 6px,transparent 6px 10px); }
   .stage :is(.layer, .ring) { visibility: hidden; }
@@ -65,11 +87,26 @@
   .top-down { mask-image: radial-gradient(circle closest-side at 49.3% 48%, black 73%, transparent 76%); }
   .front img, .sweep { position: absolute; inset: 0; width: 100%; height: 100%; }
   .front::before { content: ""; position: absolute; inset: 88% 6% -5%; background: radial-gradient(ellipse, #050302 20%, transparent 70%); }
-  .sweep { mask-position: center; mask-size: contain; mask-repeat: no-repeat; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 25%, #ffd08a99 50%, transparent 75%) no-repeat; }
+  .sweep { opacity: 0; /* hero.ts drives it; unmasked before the cup decodes */ mask-position: center; mask-size: contain; mask-repeat: no-repeat; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 25%, #ffd08a99 50%, transparent 75%) no-repeat; }
   /* E4 b "caught light": the headline stays real text; the sweep band warms the letters it crosses */
-  .home.ready .stage h1 :is(span,em) { -webkit-text-fill-color: transparent;
+  .home.ready .stage h1 [data-d17-in] { -webkit-text-fill-color: transparent;
     background: linear-gradient(105deg, transparent 25%, #ffd08a 46%, #d98a2e 54%, transparent 75%) var(--beam) 0 / var(--band) 100% no-repeat currentColor;
-    background-clip: text; }
+    background-origin: content-box; background-clip: text; }
+
+  /* First-load entrance (src/scripts/D17-Entrance.mjs). Base styles are the resting hero; the shade and glint rest invisible. */
+  .visual .scene { transform-origin: 72% 85%; } /* replaced by the cup's base, measured before the first paint */
+  .front .scene, .glint-scene { transform-origin: 50% 97%; } /* bottom centre of the cup cutout */
+  .rule { transform-origin: left center; }
+  .shade-clip { z-index: 1; }
+  [data-d17-in="shade"], [data-d17-in="glint"] { position: absolute; pointer-events: none; opacity: 0; }
+  [data-d17-in="shade"] { inset: 0 0 0 -50%; background: linear-gradient(112deg, rgba(16,7,2,.29) 52%, rgba(16,7,2,.78) 81%); }
+  /* No mix-blend-mode: a screen-blended layer over the animating shade re-composites a lighter box in Chrome. */
+  .glint-scene { z-index: 2; pointer-events: none; }
+  /* The visible rim ellipse in the square cup image (hero.ts cfg: rimX .498, rimY .184, rimRx .39, rimRy .141). */
+  .d17-rim { position: absolute; left: 10.8%; top: 4.3%; width: 78%; height: 28.2%; pointer-events: none; overflow: visible; }
+  [data-d17-in="glint"] { inset: 0;
+    background: radial-gradient(ellipse 12% 3% at center, #fff8da, transparent),
+      radial-gradient(ellipse 14% 42% at center, #fff9da, #ffb44c44 42%, transparent); }
   .paper { position: absolute; inset: 0; background: var(--paper); visibility: hidden; pointer-events: none; }
   .ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
   .ring ellipse { fill: none; stroke: #ffdc94; stroke-width: 1.6px; stroke-linecap: round; }
@@ -132,7 +169,7 @@
     .trio li:hover img { transform: translateY(-6px) rotate(-2deg); }
     .tiles svg { transition: transform .3s; }
     .tiles a:hover svg { transform: translateY(-5px) rotate(-4deg); }
-    .btn { transition: background .25s, color .25s; }
+    .btn, .hero-actions .btn > span { transition: background .25s, color .25s; }
   }
 
   .visit { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; padding: clamp(70px,8vw,125px) 0; align-items: center; }
@@ -217,8 +254,8 @@
     .location::before, .location::after { width: 2em; }
     .home .stage h1 { font-size: min(16vw,9svh); margin: 1.6svh 0 3svh; }
     .hero-actions { font-size: clamp(.85rem,3.9vw,1rem); gap: 5vw; }
-    .hero-actions .btn { min-height: 44px; padding: 10px 6vw; }
-    .cup-slot { position: relative; left: auto; top: auto; transform: none; width: min(85vw,45svh,max(180px,100svh - var(--hero-header) - 31svh - 108px)); flex: none; }
+    .hero-actions .btn > span { min-height: 44px; padding: 10px 6vw; }
+    .cup-slot { position: relative; left: auto; top: auto; margin: 0; width: min(85vw,45svh,max(180px,100svh - var(--hero-header) - 31svh - 108px)); flex: none; }
     .caption { top: calc(100% + 1.5svh); font-size: 1.22rem; }
     .scroll-cue { display: none; }
     .stage::before { background: linear-gradient(#100803bb, #10080366 40%,transparent 62%, #110803e6); }
