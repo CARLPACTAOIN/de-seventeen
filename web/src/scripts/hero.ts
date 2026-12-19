@@ -1,5 +1,6 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { directScenes } from './scenes';
 gsap.registerPlugin(ScrollTrigger);
 
 // Pin lengths live in home.css so the document has its final geometry before JS loads.
@@ -187,7 +188,8 @@ function animate(stage: HTMLElement) {
     }).to(clock, { progress: 1, duration: 1 });
     ScrollTrigger.refresh();
   });
-  return () => ctx.revert();
+  const stopScenes = directScenes(() => track.offsetHeight - stage.offsetHeight);
+  return () => { stopScenes(); ctx.revert(); };
 }
 
 async function start() {

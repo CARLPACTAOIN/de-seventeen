@@ -17,7 +17,7 @@ npm versions checked 2026-12-17: astro 7.5.2, next 16.5.3, vite 8.4.4, react 19.
 - **Hosting (later, needs approval):** Cloudflare Pages / Netlify / Vercel free tier.
 
 ## Ownership: one loop, one scroll listener
-- **Scroll position** is owned by the browser (native). **ScrollTrigger** is the only scroll listener and converts scroll into timeline progress.
+- **Scroll position** is native. **ScrollTrigger** converts it into timeline progress. Inside the hero pin only, `web/src/scripts/scenes.ts` plays the scroll position between the two rests (hero, series) after a wheel, touch or key gesture, and completes anything left in between (scrollbar, touch momentum). Its blocking listeners are attached only near the pin.
 - **Time:** `gsap.ticker` is the single rAF. R3F `<Canvas frameloop="never">` is advanced from the ticker (`advance(t)`) only while the scene is on screen and something changed.
 - **State:** the scroll timeline tweens a plain mutable `sceneState` (camera position and target, focus distance, exposure, environment mix). The scene reads it each frame. No React state per frame.
 - **DOM:** captions animate in the same GSAP timeline as the camera, so they cannot drift. Hover and micro-interactions are CSS.

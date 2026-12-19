@@ -32,6 +32,8 @@
   /* Reserve the native scroll distance before decode, including for fragment navigation. */
   .home { --stage: max(390px, 100svh); --pin: 160svh; }
   .track { height: calc(var(--stage) + var(--pin)); }
+  /* Below the sticky stage when a phone's address bar collapses: keep the scene's colour, not a paper strip. */
+  .ready:not(.light) .track { background: var(--roast); }
   .stage { height: var(--stage); position: sticky; top: 0; overflow: hidden; isolation: isolate;
     background: var(--roast); color: #fff5e3; padding-top: var(--hero-header); display: flex; align-items: center; }
   .plate, .stage::before { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -121,6 +123,7 @@
   .series { margin-top: calc(var(--hero-header) - var(--stage)); scroll-margin-top: var(--hero-header);
     text-align: center; padding: clamp(44px,4.8vw,74px) 0 clamp(58px,6vw,88px);
     background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); }
+  .series:focus { outline: none; } /* focused by scenes.ts only to carry the Tab position */
   .ready:not(.open) .stage { z-index: 2; }
   .ready:not(.open) .series { z-index: 3; background: transparent; box-shadow: none; pointer-events: none; }
   .eyebrow { display: flex; align-items: center; font-size: .79rem; letter-spacing: .18em; font-weight: 700;

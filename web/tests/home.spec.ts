@@ -9,6 +9,8 @@ test('Get directions uses the café pin', async ({ page }) => {
 
 const scrollHero = async (page: import('@playwright/test').Page, p: number) => {
   await page.evaluate(async p => {
+    // A finger on the screen keeps the scene controller from completing a pose we want to inspect.
+    dispatchEvent(new Event(p > 0 && p < 1 ? 'touchstart' : 'touchend'));
     const track = document.querySelector<HTMLElement>('.track')!;
     window.scrollTo(0, (track.offsetHeight - document.querySelector<HTMLElement>('.stage')!.offsetHeight) * p);
     await new Promise(requestAnimationFrame);
@@ -78,6 +80,7 @@ test('flings and reversals paint the destination on the next frame', async ({ pa
       const pin = document.querySelector<HTMLElement>('.track')!.offsetHeight - innerHeight;
       const opacity = (s: string) => getComputedStyle(document.querySelector(s)!).opacity;
       const results = [];
+      dispatchEvent(new Event('touchstart')); // hold the intermediate poses
       for (const p of [1.1, 0, 1.1, 0, 1.1, 0, .4, 1.1, .7, 0]) {
         scrollTo(0, pin * p);
         await new Promise(requestAnimationFrame);
@@ -168,7 +171,7 @@ for (const [width, height] of [[390, 844], [1366, 768]]) {
     await page.reload();
     await expect(page.locator('body')).toHaveClass(/ready/);
     await expect(page.locator('.hero-copy')).toBeHidden();
-    expect(await page.evaluate(() => scrollY / (document.querySelector<HTMLElement>('.track')!.offsetHeight - innerHeight))).toBeCloseTo(.5, 2);
+    expect(await page.evaluate(() => scrollY / (document.querySelector<HTMLElement>('.track')!.offsetHeight - innerHeight))).toBeCloseTo(1, 2); // restored between rests: straight to the nearest one
     await visit.focus();
     await page.keyboard.press('Tab');
     await expect(page.locator('.stage a:focus')).toHaveCount(0);
@@ -230,4 +233,83 @@ test('hero links, Back and deep links', async ({ page }) => {
     await expect(page.locator('body')).toHaveClass(/docked/);
     await expect(page.locator('#' + id)).toBeInViewport();
   }
+});
+
+// Scene controller (src/scripts/scenes.ts): one gesture plays one whole scene, and the page never rests between two.
+const progress = (page: import('@playwright/test').Page) => page.evaluate(() =>
+  +(scrollY / (document.querySelector<HTMLElement>('.track')!.offsetHeight - document.querySelector<HTMLElement>('.stage')!.offsetHeight)).toFixed(3));
+const openHero = async (page: import('@playwright/test').Page) => {
+  await page.goto('/');
+  await expect(page.locator('body')).toHaveClass(/ready/);
+  await page.mouse.move(400, 400);
+};
+
+test('one notch, a huge delta or a key each play exactly one scene', async ({ page }) => {
+  for (const act of [() => page.mouse.wheel(0, 100), () => page.mouse.wheel(0, 5000), () => page.keyboard.press('ArrowDown'), () => page.keyboard.press('Space')]) {
+    await openHero(page);
+    await act();
+    await expect.poll(() => progress(page)).toBe(1);
+    await page.waitForTimeout(300);
+    expect(await progress(page)).toBe(1);
+    await page.mouse.wheel(0, -100);
+    await expect.poll(() => progress(page)).toBe(0);
+    await expect(page.locator('.hero-actions .btn')).toBeVisible();
+  }
+});
+
+test('an opposite gesture turns a running scene around', async ({ page }) => {
+  await openHero(page);
+  await page.mouse.wheel(0, 100);
+  await expect.poll(() => progress(page)).toBeGreaterThan(.3);
+  await page.mouse.wheel(0, -100);
+  await expect.poll(() => progress(page)).toBe(0);
+});
+
+test('a nudge does nothing and reading below the series is native', async ({ page }) => {
+  await openHero(page);
+  await page.mouse.wheel(0, 4);
+  await page.waitForTimeout(300);
+  expect(await progress(page)).toBe(0);
+  await scrollHero(page, 1);
+  const at = await page.evaluate(() => scrollY);
+  await page.waitForTimeout(200);
+  await page.mouse.wheel(0, 130);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(at + 130);
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => scrollY)).toBe(at + 130);
+});
+
+test('scrolling up from content stops at the series first', async ({ page }) => {
+  await openHero(page);
+  await scrollHero(page, 1);
+  await page.evaluate(() => scrollBy(0, 250));
+  await page.waitForTimeout(200);
+  await page.mouse.wheel(0, -900);
+  await page.waitForTimeout(500);
+  expect(await progress(page)).toBe(1);
+  await page.mouse.wheel(0, -100);
+  await expect.poll(() => progress(page)).toBe(0);
+});
+
+test('a position left between rests completes itself; links win over a running scene', async ({ page }) => {
+  await openHero(page);
+  await page.evaluate(() => scrollTo(0, 400));
+  await expect.poll(() => progress(page)).toBe(1);
+  await scrollHero(page, 0);
+  await page.mouse.wheel(0, 100);
+  await expect.poll(() => progress(page)).toBeGreaterThan(.2);
+  await page.getByText('Visit us', { exact: true }).click();
+  await page.waitForTimeout(400);
+  await expect(page.locator('#visit h2')).toBeInViewport();
+  await expect(page.locator('body')).toHaveClass(/docked/);
+});
+
+test('Tab order continues after Explore the series', async ({ page }) => {
+  await openHero(page);
+  await page.getByRole('link', { name: 'Explore the series' }).focus();
+  await page.keyboard.press('Enter');
+  await expect.poll(() => progress(page)).toBe(1);
+  await page.waitForTimeout(100);
+  await page.keyboard.press('Tab');
+  await expect(page.getByText('View full menu')).toBeFocused();
 });

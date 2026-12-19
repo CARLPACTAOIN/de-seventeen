@@ -38,3 +38,10 @@ Format: date — decision — why — status (proposed / accepted / reversed)
 - `.cup-slot` is centred with margins instead of `translate(-50%,-50%)` so it forms no stacking context; this lets the shade (z1) sit over the cup and the rim glint (z2) over the shade, with hero text at z3.
 - No `mix-blend-mode` on the glint: a screen-blended layer over the animating shade showed a lighter box in Chrome.
 - `.sweep` now rests at opacity 0 (hero.ts drives it); before, an unmasked gold band showed whenever the cup image loaded late.
+
+## 2026-12-19 — Scene controller for the hero (supersedes "direct scrub, no snap, no wheel interception" in task 008)
+- Cause of the "unfinished transition" feel: the 160svh pin was pure scrub with no completion. 22 of 34 probed inputs stopped mid-scene.
+- `web/src/scripts/scenes.ts` animates the real scroll position between two rests, hero (0) and series (1), so the choreography in `hero.ts`, anchors, reload and scrollbar are unchanged. No Lenis, Observer or ScrollTrigger snap: they don't separate a trackpad's inertia from a new push, or they act only after scrolling stops.
+- The overhead crust is a passing beat, not a rest: it carries no text or action, and a stop would cost every visitor an extra gesture.
+- Going up from content, one gesture stops at the series; the next one returns to the hero. Exception: touch flings run through and finish at the hero, because browsers don't let a page stop a native touch pan.
+- "Explore the series" plays the scene instead of jumping.

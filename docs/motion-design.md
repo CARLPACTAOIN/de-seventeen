@@ -12,11 +12,12 @@ Principle: motion explains space and hierarchy. There is one signature move per 
 | `dur.ui` | 320 ms | menus, filters |
 | `dur.reveal` | 700–900 ms | text/image reveals |
 | `stagger.line` | 60 ms | line-by-line type |
-| Camera | scroll-scrubbed, `scrub: 0.6`, no snap during motion, gentle snap to stops at rest (desktop only) | |
+| Scene (hero ↔ series) | one gesture plays the whole scene: 3.1 s forward, 2.3 s back, with a pause on the overhead crust, ×.85 in portrait; quick response, slower through the crust/seal, soft arrival. Values in `web/src/scripts/scenes.ts` | pinned scenes only |
 
 ## Rules
 - Entrances wait for the readiness gate: fonts loaded + poster decoded + layout measured. Never "only after refresh".
 - Reveals use `clip-path`/mask on a wrapper that already reserves its final size. Zero CLS. Text is never above its mask before reveal.
+- Every pinned scene starts and ends on a complete composition, and the page never rests between two. Content you read (series downwards, /menu) always scrolls natively, with no snapping.
 - Scroll timelines are reversible and idempotent. Loading mid-page initializes at the current progress with no replay.
 - Hover is decorative only on `(hover:hover)`. Touch gets press states instead.
 - `prefers-reduced-motion`: no scrubbed camera (static stops via buttons), fades ≤ 200 ms, no parallax.

@@ -1,6 +1,6 @@
 # Progress — session handoff
 
-_Last updated: 2026-12-18 (end of session 2)_
+_Last updated: 2026-12-19 (session 7)_
 
 ## TL;DR for the next session
 - **Phase 4 is built:** `web/` is the Astro 7 site (static, plain CSS tokens). `/menu` is done (task `docs/tasks/003`): Lighthouse mobile 100/100 (Codex run), 6/6 Playwright tests, ~84 KB transfer, works without JS. The home page `/` has the photo hero ported from e01 v3, plus the Egg Brûlée series, menu index and Visit sections.
@@ -22,7 +22,8 @@ _Last updated: 2026-12-18 (end of session 2)_
 - Preview banner ("Preview build: some prices…") removed at the user's request (2026-12-18). It was the only on-page placeholder warning; the no-deploy-with-placeholders rule still applies.
 - **Session 5 (2026-12-18): deploy prep.** `web/vercel.json`, Node 22 engine, noindex guard while placeholders remain, `references/` git-ignored (see decisions). Build verified. Pushed to github.com/CARLPACTAOIN/de-seventeen (public). Vercel: project `de-seventeen` on the user's account (team ceejay10), root `web`, Node 22, include files outside root; `.vercelignore` uploads only web/ + data/. Live in production (user decision, placeholders still shown, noindex): https://de-seventeen.vercel.app. A first deploy always goes to production; later ones can use `--environment preview`. GitHub repo connected: pushes to `main` deploy production, other branches get previews. (An earlier project created by mistake on another account, pakilasraa, was deleted.)
 - **Session 6 (2026-12-18): first-load hero entrance (brief `entrance/D17-Entrance-Claude.md`).** `src/scripts/D17-Entrance.mjs` (supplied module, unmodified) runs as a classic inline script right after the hero (imported `?raw` in `index.astro`), so it starts before first paint rather than after the GSAP bundle. Hooks: `scene` (plate wrapper scaled around the cup's measured base + cup and glint wrappers at 50% 97%), `shade` (`.shade-clip`, above the cup, below text), `rule` (new `.rule` in the header; root is the box-less `.page[data-d17-root]` wrapper), `location`, `line`/`name` (inner spans; `.line` clips), `glint` (rim box from hero.ts cfg), `actions`/`detail` (inner spans; links and scroll-driven parents untouched). Skips: already painted, reload with a saved scroll position, image error, plus the module's own (hash, back/forward, reduced motion, scrolled). `window.d17StopEntrance` exposed. Resting geometry and document height equal the pre-entrance build at 390/1366/1920; 20/20 tests; behaviour matrix `web/.astro/qa/entrance/behaviour.mjs` (37 checks) passes. Not tested: real phones, Safari/Firefox, Lighthouse.
-- **Next action:** owner review of the new hero, commit (nothing committed yet), then Phase 7.
+- **Session 7 (2026-12-19): scroll control.** The hero ↔ series scene now plays from one gesture and always finishes (`src/scripts/scenes.ts`, see decisions). Probe: `node scripts/scroll-qa.mjs <label>` (45 input cases, preview on :4173); 26 Playwright tests. Recordings: `web/.astro/qa/scroll9/{desktop,phone}.webm`. The scene pauses about 1 s on the overhead crust (user request; `pause` in `scenes.ts`). Not tested: physical trackpad, real phones, Safari/Firefox.
+- **Next action:** user tries session 7 on a real trackpad and phone, then Phase 7.
 
 ## Web app (`web/`)
 | Path | What |
