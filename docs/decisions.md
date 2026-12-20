@@ -51,3 +51,9 @@ Format: date — decision — why — status (proposed / accepted / reversed)
 - No animated filters, masks or layout sizes in the hero. Focus pull = crossfade to `plate-soft.webp` + a dim layer; crust cut-out baked into `top-cut.webp` (both from `web/scripts/hero-derivatives.mjs`); the light sweep is a transform; the seal resizes only each time it halves.
 - On touch devices: no grain overlay, no caught light on the headline or cup, no moving rim highlight.
 - Phones (touch, and the series fills the screen) draw the scene at a virtual position while the page stands still, then move the real scroll once at the end (`virtual` in `scenes.ts`, `show` in `hero.ts`). Suspected iOS cause: script-driven scrolling every frame. `open` waits for the end there, so layers are not rebuilt mid-flight. Desktop and tablets still scroll.
+
+## 2026-12-20 — Hero on slow connections
+- Bug (seen on an Android phone): scrolling before the hero loaded slid the series over an empty counter under an unreadable header, then the scene started and pulled the visitor back into the cup. Reproduce with `web/scripts/slow-qa.mjs`.
+- `hero.ts` now takes over only at a rest (top, or at/below the series), where the still and animated versions look the same (`settled`). Between them the page stays a normal page. This replaces "an early scroll is completed".
+- The cup is AVIF (WebP fallback) with a < 1 KB inlined blurred placeholder; the scene's images load right after the cup instead of after the whole page.
+- On phones the series is at least one screen tall, so tall phones also get the non-scrolling scene.

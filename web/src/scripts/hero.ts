@@ -260,12 +260,29 @@ function offer(stage: HTMLElement) {
   }, { once: true });
 }
 
+// Someone may already be scrolling a page that loaded slowly. Between the hero and the series the still version is on
+// screen, so switch only where both versions look the same. A restored position is moved to a rest by scenes.ts.
+function settled(stage: HTMLElement) {
+  const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (navigation && navigation.type !== 'navigate') return;
+  const pin = () => $('.track').offsetHeight - stage.offsetHeight;
+  const still = () => scrollY <= 1 || scrollY >= pin() - 1;
+  if (still()) return;
+  return new Promise<void>(resolve => addEventListener('scroll', function check() {
+    if (!still()) return;
+    removeEventListener('scroll', check);
+    resolve();
+  }, { passive: true }));
+}
+
 async function play(stage: HTMLElement) {
   const body = document.body;
   try {
     // Decode once, then initialize at the current scroll position, even after a jump.
-    if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
+    // The cup comes first; the rest of the page's images need not hold the scene up.
+    await $<HTMLImageElement>('.cup-slot .front img', stage).decode();
     await Promise.all([photograph(stage), document.fonts.ready]);
+    await settled(stage);
     const stop = animate(stage);
     body.classList.add('ready');
     // Decode the series photos now, not in the middle of the scene that reveals them.

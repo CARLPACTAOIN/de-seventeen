@@ -3,10 +3,11 @@ import dining from '../assets/interior/dining-corner.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import menu from '../../../data/menu.draft.json';
 import business from '../../../data/business.json';
-import { Image, getImage } from 'astro:assets';
+import { Image, Picture, getImage } from 'astro:assets';
 import '../styles/home.css';
 import plate from '../assets/hero/plate.webp';
 import cup from '../assets/hero/cup.webp';
+import cupTiny from '../assets/hero/cup-tiny.webp?inline';
 import plateSoft from '../assets/hero/plate-soft.webp';
 import topDown from '../assets/hero/top-cut.webp';
 import seal from '../assets/hero/seal.webp';
@@ -57,7 +58,7 @@ const t = (s: string) => { const [h, m] = s.split(':').map(Number); return `${(h
 const dayName: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
 ---
 <BaseLayout page="Home" hero>
-  <noscript><style>.track { height: auto !important; } .stage { position: relative !important; } .series { margin-top: 0 !important; } .home .top { background: var(--cream); } .home header { color: var(--espresso); } .home .brand-seal { opacity: 1; }</style></noscript>
+  <noscript><style>.front img { background: none !important; } .track { height: auto !important; } .stage { position: relative !important; } .series { margin-top: 0 !important; } .home .top { background: var(--cream); } .home header { color: var(--espresso); } .home .brand-seal { opacity: 1; }</style></noscript>
   <section class="track" aria-label={featured.name}>
     <div class="stage" data-sources={JSON.stringify(sources)}>
       <div class="visual" aria-hidden="true">
@@ -77,7 +78,8 @@ const dayName: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'W
       <div class="cup-slot">
         <div class="front" aria-hidden="true">
           <div class="scene" data-d17-in="scene">
-            <Image src={cup} widths={[480,720,1024,cup.width]} sizes="(max-aspect-ratio: 4/5) 112vw, min(105vw, 93svh)" quality={82} alt="" loading="eager" fetchpriority="high" />
+            <Picture src={cup} formats={['avif']} fallbackFormat="webp" widths={[480,720,1024,cup.width]} sizes="(max-aspect-ratio: 4/5) 75vw, min(105vw, 93svh)" quality={60} alt="" loading="eager" fetchpriority="high"
+              style={`background: url(${cupTiny}) 0 0 / 100% 100%`} onload="this.style.background = ''" />
             <div class="sweep"><i></i></div>
           </div>
         </div>
@@ -114,6 +116,15 @@ const dayName: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'W
     });
     for (const img of images) img?.addEventListener('error', stop, { once: true });
     window.d17StopEntrance = stop;
+    // Until hero.ts takes over, the series slides over the still hero: keep the header readable on it.
+    const body = document.body;
+    const early = () => {
+      if (body.matches('.ready, .static')) return removeEventListener('scroll', early);
+      const over = scrollY >= hero.offsetHeight - stage.offsetHeight - 2;
+      body.classList.toggle('light', over);
+      body.classList.toggle('docked', over);
+    };
+    addEventListener('scroll', early, { passive: true });
   })();`} />
 
   <section id="series" class="series wrap">

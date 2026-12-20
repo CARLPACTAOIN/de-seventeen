@@ -252,6 +252,7 @@ const openHero = async (page: import('@playwright/test').Page) => {
 };
 
 test('one notch, a huge delta or a key each play exactly one scene', async ({ page }) => {
+  test.setTimeout(60_000); // eight full scenes
   for (const act of [() => page.mouse.wheel(0, 100), () => page.mouse.wheel(0, 5000), () => page.keyboard.press('ArrowDown'), () => page.keyboard.press('Space')]) {
     await openHero(page);
     await act();
@@ -346,4 +347,30 @@ test('phones play the scene with the page standing still, forward and back', asy
     await expect(page.locator('body')).not.toHaveClass(/docked|open|light/);
   }
   await context.close();
+});
+
+test('scrolling before the hero has loaded: no jump, readable header, scene available later', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/top-cut.*.webp', async route => { await gate; await route.continue(); });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const body = page.locator('body');
+  const to = (p: number) => page.evaluate(p => {
+    scrollTo(0, p * (document.querySelector<HTMLElement>('.track')!.offsetHeight - document.querySelector<HTMLElement>('.stage')!.offsetHeight));
+  }, p);
+  await to(1.5);
+  await expect(body).toHaveClass(/light docked/);
+  await to(.5);
+  await expect(body).not.toHaveClass(/light|docked/);
+  const at = await page.evaluate(() => scrollY);
+  release();
+  await page.waitForTimeout(1500);
+  expect(await page.evaluate(() => scrollY)).toBe(at); // still reading: nothing moves
+  await expect(body).not.toHaveClass(/ready/);
+  await to(0);
+  await expect(body).toHaveClass(/ready/);
+  await page.mouse.move(195, 300);
+  await page.mouse.wheel(0, 100);
+  await expect(body).toHaveClass(/docked/, { timeout: 10000 });
 });

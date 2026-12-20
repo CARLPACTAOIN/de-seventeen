@@ -201,7 +201,7 @@
     .tiles svg { width: 85px; }
   }
   @media (max-width: 740px) {
-    .series { padding: 38px 0 34px; }
+    .series { padding: 38px 0 34px; min-height: calc(100svh - var(--hero-header)); } /* fills the screen it lands on */
     .series h2 { font-size: clamp(2.7rem,9.7vw,3.5rem); }
     .eyebrow { font-size: .75rem; gap: 10px; margin-bottom: 12px; }
     .lead { font-size: 1rem; max-width: 380px; }

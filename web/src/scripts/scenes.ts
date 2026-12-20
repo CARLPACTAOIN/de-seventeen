@@ -306,12 +306,8 @@ export function directScenes(pin: () => number, virtual: Virtual) {
   };
   ScrollTrigger.addEventListener('refresh', onRefresh);
 
-  // Opened between rests: a restored position goes straight to the nearest one, an early scroll is completed.
-  const restored = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming)?.type !== 'navigate';
-  if (between()) {
-    if (restored) put(y() < pin() / 2 ? 0 : pin());
-    else go(1);
-  }
+  // A position restored between rests goes straight to the nearest one.
+  if (between()) put(y() < pin() / 2 ? 0 : pin());
   last = y();
   listen();
 
