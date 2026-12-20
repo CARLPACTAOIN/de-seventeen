@@ -99,7 +99,6 @@
   .sweep { opacity: 0; /* hero.ts drives it; unmasked before the cup decodes */ mask-position: center; mask-size: contain; mask-repeat: no-repeat; mix-blend-mode: screen; overflow: hidden; }
   .sweep i { position: absolute; inset: 0 auto 0 0; transform-origin: 0 0; will-change: transform;
     background: linear-gradient(105deg, transparent 25%, #ffd08a99 50%, transparent 75%); }
-  @media (pointer: coarse) { .sweep { mix-blend-mode: normal; } }
   /* E4 b "caught light": the headline stays real text; the sweep band warms the letters it crosses */
   @media (pointer: fine) { .home.ready .stage h1 [data-d17-in] { -webkit-text-fill-color: transparent;
     background: linear-gradient(105deg, transparent 25%, #ffd08a 46%, #d98a2e 54%, transparent 75%) var(--beam) 0 / var(--band) 100% no-repeat currentColor;

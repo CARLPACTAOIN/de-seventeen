@@ -39,7 +39,11 @@ function cruise(t: number, a = .07, b = .34) {
   return v * (t - a / 2);
 }
 
-export function directScenes(pin: () => number) {
+// Phones: scrolling the page from script on every frame stutters in iOS Safari. There the scene is drawn directly at a
+// virtual position while the page stands still, and the real scroll position moves once, at the end.
+export type Virtual = { active: () => boolean; show: (top: number | null) => void };
+
+export function directScenes(pin: () => number, virtual: Virtual) {
   const root = document.documentElement;
   const compact = matchMedia('(max-aspect-ratio:4/5)');
   const events = new AbortController();
@@ -53,12 +57,27 @@ export function directScenes(pin: () => number) {
   const gesture = { dir: 0, at: -1e9, level: 0, peak: 0, travel: 0, used: false, native: false, arrived: 0, arrivedLevel: 0 };
   let nativeUntil = 0; // until when a native scroll can still be the result of a wheel or arrow key
 
-  const y = () => window.scrollY;
+  let drawn: number | null = null; // the virtual position, while one is in use
+  let base = 0;                    // where the page really stands meanwhile
+  const y = () => drawn ?? window.scrollY;
   let written = 0;
-  const put = (top: number) => { window.scrollTo({ top, behavior: 'instant' }); written = y(); ScrollTrigger.update(); };
+  const put = (top: number) => {
+    if (drawn !== null) { drawn = top; virtual.show(top); return; }
+    window.scrollTo({ top, behavior: 'instant' }); written = y(); ScrollTrigger.update();
+  };
   const between = () => y() > rest && y() < pin() - rest;
 
-  function halt() { tween?.kill(); tween = null; }
+  // Hand the virtual position over to the real scroll position, in one frame.
+  function commit() {
+    if (drawn === null) return;
+    const top = drawn;
+    drawn = null;
+    virtual.show(null);
+    put(top);
+    last = y();
+  }
+
+  function halt() { tween?.kill(); tween = null; commit(); }
 
   function arrive() {
     gesture.arrived = performance.now();
@@ -66,7 +85,8 @@ export function directScenes(pin: () => number) {
   }
 
   function go(scene: Scene, done?: () => void) {
-    halt();
+    tween?.kill();
+    if (drawn === null && virtual.active()) drawn = base = window.scrollY;
     goal = scene;
     const from = y() / pin();
     const distance = Math.abs(scene - from);
@@ -77,7 +97,7 @@ export function directScenes(pin: () => number) {
       duration: distance < .02 ? .15 : Math.max(.45, full * distance),
       ease: distance > .95 ? playhead : 'sine.inOut',
       onUpdate: () => put(clock.p * pin()),
-      onComplete: () => { tween = null; put(scene * pin()); arrive(); listen(); done?.(); },
+      onComplete: () => { tween = null; put(scene * pin()); commit(); arrive(); listen(); done?.(); },
     });
   }
 
@@ -210,6 +230,13 @@ export function directScenes(pin: () => number) {
   let last = y(), heading = 1, timer = 0;
 
   function onScroll() {
+    if (drawn !== null) {
+      if (Math.abs(window.scrollY - base) <= 2) return;
+      // Something else moved the page (an anchor, find in page): it wins.
+      tween?.kill(); tween = null; drawn = null;
+      virtual.show(null);
+      ScrollTrigger.update();
+    }
     const at = y(), end = pin();
     if (at !== last) heading = at > last ? 1 : -1;
     const crossed = last >= end - rest && at < end - rest;

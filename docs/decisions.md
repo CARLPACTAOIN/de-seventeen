@@ -49,4 +49,5 @@ Format: date — decision — why — status (proposed / accepted / reversed)
 ## 2026-12-20 — Reduced-motion hero and phone rendering cost
 - "The animation doesn't play on big screens" was `prefers-reduced-motion` (Windows Animation effects off), not width: the scene plays at 1366-3840. The bare crust/seal stills (`.frames`) are gone; reduced motion now shows the still hero, then the series, with a "Play the animation" button that runs the full scene on request.
 - No animated filters, masks or layout sizes in the hero. Focus pull = crossfade to `plate-soft.webp` + a dim layer; crust cut-out baked into `top-cut.webp` (both from `web/scripts/hero-derivatives.mjs`); the light sweep is a transform; the seal resizes only each time it halves.
-- On touch devices: no grain overlay, no caught light on the headline, normal blending for the cup sweep.
+- On touch devices: no grain overlay, no caught light on the headline or cup, no moving rim highlight.
+- Phones (touch, and the series fills the screen) draw the scene at a virtual position while the page stands still, then move the real scroll once at the end (`virtual` in `scenes.ts`, `show` in `hero.ts`). Suspected iOS cause: script-driven scrolling every frame. `open` waits for the end there, so layers are not rebuilt mid-flight. Desktop and tablets still scroll.

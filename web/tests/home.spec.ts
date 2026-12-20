@@ -320,3 +320,30 @@ test('Tab order continues after Explore the series', async ({ page }) => {
   await page.keyboard.press('Tab');
   await expect(page.getByText('View full menu')).toBeFocused();
 });
+
+test('phones play the scene with the page standing still, forward and back', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('body')).toHaveClass(/ready/);
+  const swipe = (by: number) => page.evaluate(by => {
+    const send = (name: string, y?: number) => document.body.dispatchEvent(Object.assign(
+      new Event(name, { bubbles: true, cancelable: true }), { touches: y === undefined ? [] : [{ clientX: 150, clientY: y }] }));
+    send('touchstart', 300); send('touchmove', 300 - by / 2); send('touchmove', 300 - by); send('touchend');
+  }, by);
+  for (let round = 0; round < 2; round++) {
+    await swipe(60);
+    await expect(page.locator('.hero-copy')).toBeHidden();
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    await expect(page.locator('body')).toHaveClass(/docked/, { timeout: 10000 });
+    await expect(page.locator('body')).toHaveClass(/open/);
+    const top = await page.locator('#series').evaluate(el => el.getBoundingClientRect().top - document.querySelector('.top')!.getBoundingClientRect().height);
+    expect(Math.abs(top)).toBeLessThanOrEqual(1);
+    await page.waitForTimeout(400);
+    await swipe(-60);
+    await expect(page.locator('.hero-copy')).toHaveCSS('opacity', '1', { timeout: 10000 });
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+    await expect(page.locator('body')).not.toHaveClass(/docked|open|light/);
+  }
+  await context.close();
+});
