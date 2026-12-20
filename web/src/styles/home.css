@@ -6,6 +6,9 @@
   .home::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .07; mix-blend-mode: overlay;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
+  /* Blending a full-screen layer makes phones recomposite the whole page on every frame. */
+  @media (pointer: coarse) { .home::after { display: none; } }
+
   /* nav overlays the stage: always usable, never waits for the animation */
   .home .top { position: fixed; inset: 0 0 auto; z-index: 40; }
   .home { --edge: 7.5vw; --hero-header: 109px; }
@@ -36,6 +39,11 @@
   .ready:not(.light) .track { background: var(--roast); }
   .stage { height: var(--stage); position: sticky; top: 0; overflow: hidden; isolation: isolate;
     background: var(--roast); color: #fff5e3; padding-top: var(--hero-header); display: flex; align-items: center; }
+  .photo, .dim { position: absolute; inset: 0; }
+  .ready:not(.open) .photo { will-change: transform; }
+  .soft, .dim { opacity: 0; }
+  .dim { background: #000; }
+  .ready:not(.open) :is(.soft, .dim, .hero-copy, .series-head, .trio li) { will-change: opacity, transform; }
   .plate, .stage::before { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .plate { object-fit: cover; }
   .visual, .shade-clip { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -86,14 +94,16 @@
   .front, .layer { position: absolute; left: 0; top: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; }
   .front { width: 100%; }
   .front, .top-down { aspect-ratio: 1; }
-  .top-down { mask-image: radial-gradient(circle closest-side at 49.3% 48%, black 73%, transparent 76%); }
   .front img, .sweep { position: absolute; inset: 0; width: 100%; height: 100%; }
   .front::before { content: ""; position: absolute; inset: 88% 6% -5%; background: radial-gradient(ellipse, #050302 20%, transparent 70%); }
-  .sweep { opacity: 0; /* hero.ts drives it; unmasked before the cup decodes */ mask-position: center; mask-size: contain; mask-repeat: no-repeat; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 25%, #ffd08a99 50%, transparent 75%) no-repeat; }
+  .sweep { opacity: 0; /* hero.ts drives it; unmasked before the cup decodes */ mask-position: center; mask-size: contain; mask-repeat: no-repeat; mix-blend-mode: screen; overflow: hidden; }
+  .sweep i { position: absolute; inset: 0 auto 0 0; transform-origin: 0 0; will-change: transform;
+    background: linear-gradient(105deg, transparent 25%, #ffd08a99 50%, transparent 75%); }
+  @media (pointer: coarse) { .sweep { mix-blend-mode: normal; } }
   /* E4 b "caught light": the headline stays real text; the sweep band warms the letters it crosses */
-  .home.ready .stage h1 [data-d17-in] { -webkit-text-fill-color: transparent;
+  @media (pointer: fine) { .home.ready .stage h1 [data-d17-in] { -webkit-text-fill-color: transparent;
     background: linear-gradient(105deg, transparent 25%, #ffd08a 46%, #d98a2e 54%, transparent 75%) var(--beam) 0 / var(--band) 100% no-repeat currentColor;
-    background-origin: content-box; background-clip: text; }
+    background-origin: content-box; background-clip: text; } }
 
   /* First-load entrance (src/scripts/D17-Entrance.mjs). Base styles are the resting hero; the shade and glint rest invisible. */
   .visual .scene { transform-origin: 72% 85%; } /* replaced by the cup's base, measured before the first paint */
@@ -110,14 +120,10 @@
     background: radial-gradient(ellipse 12% 3% at center, #fff8da, transparent),
       radial-gradient(ellipse 14% 42% at center, #fff9da, #ffb44c44 42%, transparent); }
   .paper { position: absolute; inset: 0; background: var(--paper); visibility: hidden; pointer-events: none; }
+  .ready:not(.open) :is(.paper, .ring, .seal) { will-change: transform; } /* own layers: the wipe must not repaint the photos */
   .ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
   .ring ellipse { fill: none; stroke: #ffdc94; stroke-width: 1.6px; stroke-linecap: round; }
   .seal { position: fixed; z-index: 41; left: 0; top: 0; opacity: 0; transform-origin: 0 0; pointer-events: none; }
-  .frames { display: none; }
-  .frames figure { text-align: center; padding: 8vh 0; background: var(--roast); color: var(--ivory); }
-  .frames img { width: min(90vw, 65svh); margin-inline: auto; }
-  .frames figure:last-child img { width: min(62vw, 42svh); margin-bottom: 1rem; }
-  .frames figure:last-child { background: var(--cream); color: var(--espresso); }
 
   .series, .visit, .entrance { position: relative; z-index: 1; scroll-margin-top: 116px; }
   .series { margin-top: calc(var(--hero-header) - var(--stage)); scroll-margin-top: var(--hero-header);
@@ -270,11 +276,22 @@
   .static .track { height: auto; }
   .static .stage { position: relative; }
   .static .series { margin-top: 0; }
+  .play-scene { position: absolute; z-index: 3; left: var(--edge); bottom: 3svh; min-height: 44px; padding: 8px 20px 8px 16px;
+    display: flex; align-items: center; gap: 10px; border: 1px solid #f3c58e99; border-radius: 40px; background: #10080366;
+    color: inherit; font: inherit; font-size: .92rem; cursor: pointer; }
+  .play-scene[hidden] { display: none; }
+  .play-scene::before { content: ""; border: solid transparent; border-width: 6px 0 6px 10px; border-left-color: #f3c58e; }
+  .play-scene:hover { border-color: #f3c58e; color: #f3c58e; }
+  .play-scene:focus-visible { outline: 2px solid #fff5e3; outline-offset: 3px; }
+  @media (max-aspect-ratio: 4/5), (max-width: 700px) {
+    .play-scene { left: 50%; translate: -50% 0; bottom: 18px; white-space: nowrap; }
+    .stage:has(.play-scene:not([hidden])) .caption { visibility: hidden; } /* no room for both */
+  }
   @media (prefers-reduced-motion: reduce) {
-    .track { height: auto; }
-    .stage { position: relative; }
-    .series { margin-top: 0; }
-    .frames { display: block; }
+    .scroll-cue { display: none; } /* .play-scene takes its place */
+    .home:not(.play) .track { height: auto; }
+    .home:not(.play) .stage { position: relative; }
+    .home:not(.play) .series { margin-top: 0; }
   }
 }
 

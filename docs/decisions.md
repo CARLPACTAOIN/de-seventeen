@@ -45,3 +45,8 @@ Format: date — decision — why — status (proposed / accepted / reversed)
 - The overhead crust is a passing beat, not a rest: it carries no text or action, and a stop would cost every visitor an extra gesture.
 - Going up from content, one gesture stops at the series; the next one returns to the hero. Exception: touch flings run through and finish at the hero, because browsers don't let a page stop a native touch pan.
 - "Explore the series" plays the scene instead of jumping.
+
+## 2026-12-20 — Reduced-motion hero and phone rendering cost
+- "The animation doesn't play on big screens" was `prefers-reduced-motion` (Windows Animation effects off), not width: the scene plays at 1366-3840. The bare crust/seal stills (`.frames`) are gone; reduced motion now shows the still hero, then the series, with a "Play the animation" button that runs the full scene on request.
+- No animated filters, masks or layout sizes in the hero. Focus pull = crossfade to `plate-soft.webp` + a dim layer; crust cut-out baked into `top-cut.webp` (both from `web/scripts/hero-derivatives.mjs`); the light sweep is a transform; the seal resizes only each time it halves.
+- On touch devices: no grain overlay, no caught light on the headline, normal blending for the cup sweep.

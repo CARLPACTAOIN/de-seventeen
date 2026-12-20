@@ -20,7 +20,7 @@ function ramp(v: number, a: number, b: number) {
 }
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s)!;
 
-type Sources = Record<'top' | 'seal', [number, string][]>;
+type Sources = Record<'top' | 'seal', [number, string][]> & { soft: string };
 // Smallest variant at least `css` pixels wide at the device pixel ratio (capped at 2), else the largest.
 const pick = (list: [number, string][], css: number, dpr = Math.min(devicePixelRatio || 1, 2)) =>
   (list.find(([w]) => w >= css * dpr) ?? list[list.length - 1])[1];
@@ -30,15 +30,19 @@ async function photograph(stage: HTMLElement) {
   const diameter = Math.min(stage.clientWidth, stage.clientHeight) * cfg.rim;
   const slot = $('.cup-slot', stage);
   const cup = $<HTMLImageElement>('.front img', slot);
+  // The out-of-focus counter and its dimming are layers that fade in: animating a filter stalls phones.
+  $('.photo', stage).insertAdjacentHTML('beforeend', '<img class="plate soft" alt=""><div class="dim"></div>');
   slot.insertAdjacentHTML('afterend', `
     <img class="layer top-down" alt="" aria-hidden="true">
     <div class="paper" aria-hidden="true"></div>
     <svg class="ring" aria-hidden="true"><ellipse pathLength="1"/></svg>`);
   const top = $<HTMLImageElement>('.top-down', stage);
   const seal = $<HTMLImageElement>('.seal');
+  const soft = $<HTMLImageElement>('.soft', stage);
+  soft.src = sources.soft;
   top.src = pick(sources.top, diameter / cfg.topDiameter);
   seal.src = pick(sources.seal, diameter);
-  await Promise.all([cup, top, seal, $<HTMLImageElement>('.brand-seal')].map(img => img.decode()));
+  await Promise.all([cup, top, seal, soft, $<HTMLImageElement>('.brand-seal')].map(img => img.decode()));
   const sweep = $('.sweep', stage).style;
   const maskCup = () => { sweep.maskImage = `url(${cup.currentSrc})`; };
   cup.addEventListener('load', maskCup);
@@ -61,7 +65,8 @@ function measure(stage: HTMLElement) {
     w, h, x, y, side, cy, radius, header, mobile,
     navStart: distance(nav.left) - 12, navMid: distance(nav.left + nav.width / 2), navEnd: distance(nav.right) + 12,
     // Content-box left of each headline span: the caught light is positioned per span (they are word-sized).
-    words: [...stage.querySelectorAll<HTMLElement>('h1 [data-d17-in]')].map(el =>
+    // Skipped on touch devices: repainting gradient text every frame is too slow there.
+    words: matchMedia('(pointer: coarse)').matches ? [] : [...stage.querySelectorAll<HTMLElement>('h1 [data-d17-in]')].map(el =>
       [el, el.getBoundingClientRect().left + parseFloat(getComputedStyle(el).paddingLeft) - rect.left] as const),
     target: $('.brand-seal').getBoundingClientRect(),
     corner: Math.hypot(w / 2, cy) + 1,
@@ -71,10 +76,13 @@ function measure(stage: HTMLElement) {
 function animate(stage: HTMLElement) {
   const body = document.body;
   const track = $('.track');
-  const plate = $('.plate', stage).style;
+  const photo = $('.photo', stage).style;
+  const soft = $('.soft', stage).style;
+  const dim = $('.dim', stage).style;
   const front = $('.front', stage).style;
   const top = $('.top-down', stage).style;
   const sweep = $('.sweep', stage).style;
+  const ray = $('.sweep i', stage).style;
   const paper = $('.paper', stage).style;
   const title = $('h1', stage).style;
   const rim = $<SVGEllipseElement>('.ring ellipse', stage);
@@ -109,8 +117,9 @@ function animate(stage: HTMLElement) {
     details.forEach(el => fade(el, (el.matches('.trim') ? .6 : 1) * (1 - ramp(p, 0, .07)), 0));
     fade(actions, 1 - ramp(p, .04, .125), -6);
     fade(copy, 1 - ramp(p, .065, .18), -14);
-    plate.transform = `scale(${1 + .1 * push})`;
-    plate.filter = `blur(${6 * push}px) brightness(${1 - .55 * move})`;
+    photo.transform = `scale(${1 + .1 * push})`;
+    soft.opacity = String(push);
+    dim.opacity = String(.55 * move);
 
     // Translate and uniformly scale the print. Keep the base in frame until it recedes.
     const zoom = Math.min(side * (mobile ? 1.12 : 1.08), (h - header - 24) / .94, w * 1.05);
@@ -122,13 +131,16 @@ function animate(stage: HTMLElement) {
     const centerY = mix(mix(startY, safeY, push), cy, rise);
     const left = cx - cfg.rimX * size;
     front.transform = p === 0 ? '' : `translate(${left - x}px,${centerY - cfg.rimY * size - y}px) scale(${size / side})`;
-    front.opacity = String(1 - ramp(p, .245, .325));
+    const solid = 1 - ramp(p, .245, .325);
+    front.opacity = String(solid);
+    front.visibility = solid ? '' : 'hidden';
 
     const light = ramp(p, 0, .23), band = w * .16;
     const beam = mix(-band, w + band, light) - band;
-    sweep.backgroundSize = `${2 * band * side / size}px 100%`;
-    sweep.backgroundPosition = `${(beam - left) * side / size}px 0`;
+    ray.width = 2 * band + 'px';
+    ray.transform = `translateX(${(beam - left) * side / size}px) scaleX(${side / size})`;
     sweep.opacity = String(Math.sin(Math.PI * light));
+    sweep.visibility = light > 0 && light < 1 ? '' : 'hidden';
     title.setProperty('--band', `${2 * band}px`);
     for (const [el, left] of view.words) el.style.setProperty('--beam', `${beam - left}px`);
 
@@ -158,9 +170,11 @@ function animate(stage: HTMLElement) {
     const diameter = mix(2 * radius, target.width, shrink);
     const sealX = mix(w / 2, target.left + target.width / 2, flight);
     const sealY = mix(cy, target.top + target.height / 2, flight) - h * .075 * Math.sin(Math.PI * flight);
-    // Size the fixed image directly so reverse playback uses the same raster as forward.
-    seal.width = diameter + 'px';
-    seal.transform = `translate(${sealX - diameter / 2}px,${sealY - diameter / 2}px)`;
+    // Resize only when the mark has halved, and scale in between: a new size every frame forces layout, while one
+    // size all the way down would alias. The step depends on the diameter alone, so reverse matches forward.
+    const raster = 2 * radius / 2 ** Math.floor(Math.log2(2 * radius / diameter) + 1e-6);
+    seal.width = raster + 'px';
+    seal.transform = `translate(${sealX - diameter / 2}px,${sealY - diameter / 2}px) scale(${diameter / raster})`;
     seal.opacity = String(flight === 1 ? 0 : mark);
     icon.opacity = String(flight === 1 ? 1 : 1 - ramp(p, .54, .6));
     wordmark.opacity = String(1 - ramp(p, .59, .65) + ramp(p, cfg.dock, .985));
@@ -199,7 +213,28 @@ async function start() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   reduced.addEventListener('change', () => location.reload());
   const fallback = () => body.classList.add('static');
-  if (reduced.matches) return fallback();
+  if (reduced.matches) {
+    fallback();
+    return offer(stage);
+  }
+  await play(stage);
+}
+
+// Reduced motion (on Windows: "Animation effects" off) gets the still hero. The scene stays one deliberate click away.
+function offer(stage: HTMLElement) {
+  const button = $<HTMLButtonElement>('.play-scene', stage);
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    scrollTo({ top: 0, behavior: 'instant' });
+    document.body.classList.replace('static', 'play');
+    if (await play(stage)) $<HTMLAnchorElement>('.hero-actions a[href="#series"]', stage).click();
+    button.hidden = true;
+  }, { once: true });
+}
+
+async function play(stage: HTMLElement) {
+  const body = document.body;
   try {
     // Decode once, then initialize at the current scroll position, even after a jump.
     if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
@@ -207,9 +242,12 @@ async function start() {
     const stop = animate(stage);
     body.classList.add('ready');
     addEventListener('pagehide', e => { if (!e.persisted) stop(); });
+    return true;
   } catch (error) {
     console.warn('Hero: using the static hero', error);
-    fallback();
+    body.classList.remove('play');
+    body.classList.add('static');
+    return false;
   }
 }
 void start();

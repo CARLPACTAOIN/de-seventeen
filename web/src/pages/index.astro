@@ -7,7 +7,8 @@ import { Image, getImage } from 'astro:assets';
 import '../styles/home.css';
 import plate from '../assets/hero/plate.webp';
 import cup from '../assets/hero/cup.webp';
-import topDown from '../assets/hero/top.webp';
+import plateSoft from '../assets/hero/plate-soft.webp';
+import topDown from '../assets/hero/top-cut.webp';
 import seal from '../assets/hero/seal.webp';
 import entranceModule from '../scripts/D17-Entrance.mjs?raw';
 import trioEggspresso from '../assets/hero/trio-eggspresso.webp';
@@ -21,6 +22,7 @@ const variants = async (src: ImageMetadata, widths: number[]) =>
 const sources = {
   top: await variants(topDown, [480, 720, 960]),
   seal: await variants(seal, [320, 480, 720]),
+  soft: (await getImage({ src: plateSoft, format: 'webp', quality: 78 })).src,
 };
 
 type Item = { id: string; name: string; prices?: Record<string, number | null> };
@@ -60,7 +62,7 @@ const dayName: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'W
     <div class="stage" data-sources={JSON.stringify(sources)}>
       <div class="visual" aria-hidden="true">
         <div class="scene" data-d17-in="scene">
-          <Image class="plate" src={plate} widths={[640,960,1280,plate.width]} sizes="max(100vw, 178svh)" quality={78} alt="" loading="eager" fetchpriority="high" />
+          <div class="photo"><Image class="plate" src={plate} widths={[640,960,1280,plate.width]} sizes="max(100vw, 178svh)" quality={78} alt="" loading="eager" fetchpriority="high" /></div>
         </div>
       </div>
       <div class="hero-copy">
@@ -76,7 +78,7 @@ const dayName: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'W
         <div class="front" aria-hidden="true">
           <div class="scene" data-d17-in="scene">
             <Image src={cup} widths={[480,720,1024,cup.width]} sizes="(max-aspect-ratio: 4/5) 112vw, min(105vw, 93svh)" quality={82} alt="" loading="eager" fetchpriority="high" />
-            <div class="sweep"></div>
+            <div class="sweep"><i></i></div>
           </div>
         </div>
         <div class="glint-scene" data-d17-in="scene" aria-hidden="true"><div class="d17-rim"><div data-d17-in="glint"></div></div></div>
@@ -86,6 +88,7 @@ const dayName: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'W
         </span></p>
       </div>
       <a class="scroll-cue" href="#series"><span data-d17-in="detail">Scroll to discover</span></a>
+      <button class="play-scene" type="button" hidden>Play the animation</button>
       <div class="trim" aria-hidden="true"><i data-d17-in="detail"></i></div>
     </div>
     <img class="seal" alt="" aria-hidden="true" />
@@ -112,10 +115,6 @@ const dayName: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'W
     for (const img of images) img?.addEventListener('error', stop, { once: true });
     window.d17StopEntrance = stop;
   })();`} />
-  <div class="frames">
-    <figure><Image src={topDown} widths={[480, 720, 960]} sizes="min(90vw, 65svh)" quality={78} alt="Torched sugar crust from above" /><figcaption>{featured.name}</figcaption></figure>
-    <figure><Image src={seal} widths={[320, 480, 720]} sizes="min(62vw, 42svh)" quality={78} alt="" /><figcaption>De Seventeen Brew Haven</figcaption></figure>
-  </div>
 
   <section id="series" class="series wrap">
     <div class="series-head">

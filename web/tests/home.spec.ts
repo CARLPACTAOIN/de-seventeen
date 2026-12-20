@@ -111,13 +111,20 @@ test('menu shortcuts open each group and the full menu', async ({ page }) => {
   await expect(page.getByRole('table')).toHaveCount(28);
 });
 
-test('reduced motion: static cup, no pin', async ({ browser }) => {
+test('reduced motion: static cup, no pin, scene on request', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.locator('body')).toHaveClass(/static/);
   await expect(page.locator('.stage')).toHaveCSS('position', 'relative');
-  await expect(page.locator('.frames')).toBeVisible();
+  // The series follows the hero directly: no bare stills in between.
+  const bottom = await page.locator('.stage').evaluate(el => el.getBoundingClientRect().bottom);
+  expect(Math.abs((await page.locator('#series').boundingBox())!.y - bottom)).toBeLessThanOrEqual(1);
+  const play = page.getByRole('button', { name: 'Play the animation' });
+  await play.click();
+  await expect(page.locator('body')).toHaveClass(/docked/, { timeout: 15000 });
+  await expect(play).toBeHidden();
+  await expect(page.locator('#series')).toBeFocused();
   await context.close();
 });
 
@@ -149,7 +156,7 @@ for (const [width, height] of [[390, 844], [1366, 768]]) {
     // Hold the enhancement layer so we can measure the server-rendered cup.
     let release!: () => void;
     const gate = new Promise<void>(resolve => { release = resolve; });
-    await page.route('**/top.*.webp', async route => { await gate; await route.continue(); });
+    await page.route('**/top-cut.*.webp', async route => { await gate; await route.continue(); });
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => document.fonts.ready);
     // Measure the resting composition, not a frame of the first-load entrance.
